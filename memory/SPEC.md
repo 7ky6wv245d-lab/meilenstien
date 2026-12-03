@@ -16,4 +16,10 @@ certificates, vouchers (single-use, assigned on completion of partner challenges
 - /community wall: posts with optional photo (object storage, served via /api/files/...), kudos, comments, flag, delete own.
 - /atelier (auth): persona, active chapters, certificates (PDF /api/certificates/{id}/pdf, share /certificate/:id), vouchers wallet, gated medals, community promo codes.
 - /admin (admin): overview, create/archive/reopen challenges, approve/reject proposals, mint vouchers, moderation, member roles.
-Deferred: mobile app, health sync, payments/medals, push, Resend email, leaderboards, CMS.
+- /map (public, also on landing): 12 Berlin Bezirke glow by finished chapters/km/steps (/api/impact, shapes /api/districts from backend/data/bezirke.geojson); challenge pins link to rooms. OSM tiles re-toned via CSS.
+- Challenges carry district/lat/lng: admin form + propose dialog have a district picker AND pin drop (pin decides district, backend lib/geo.py resolve()).
+- Character progression (backend/lib/progression.py): XP from certificates (cleanup 150, run 60+10/km, steps 60+3/1000) + posts (10, cap 30) + kudos received (2). 10 levels with ranks (i18n levels.*), avatar frame evolves at L3/5/7/9 (LevelAvatar). Attributes stamina/care/persistence/community, 8 badges. Me.character; Participant.level; CompletionResult.level_up → LevelUp banner/dialog.
+- Live activity ticker (/api/activity) on landing, community, map. City quest bar (1000 km) on landing.
+- Step import: POST /api/steps/import (Apple Health export.zip/export.xml, or CSV date+steps). Stored per day in step_days ($max), credited to joined open step challenges from max(start, join date) via participation.imported_steps (idempotent).
+- Installable PWA: public/manifest.webmanifest, public/sw.js (never caches /api), install button (menu, landing) + mobile banner; 5-tab mobile nav.
+Deferred: native store app, live Apple Health/Health Connect sync, payments/medals, push, Resend email, leaderboards, CMS.

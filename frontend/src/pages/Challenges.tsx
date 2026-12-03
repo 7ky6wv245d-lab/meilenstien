@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ChallengeCard from "@/components/ChallengeCard";
 import ProposalCard from "@/components/ProposalCard";
+import PinPicker from "@/components/PinPicker";
 import { cn } from "@/lib/utils";
 
 const TYPES = ["all", "run", "cleanup", "steps"] as const;
@@ -22,14 +23,14 @@ const TYPES = ["all", "run", "cleanup", "steps"] as const;
 function ProposeDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
-  const [f, setF] = useState<ProposalIn>({ type: "cleanup", title: "", description: "", location: "Berlin", start_date: "", end_date: "", goal: 1 });
+  const [f, setF] = useState<ProposalIn>({ type: "cleanup", title: "", description: "", location: "Berlin", start_date: "", end_date: "", goal: 1, district: null, lat: null, lng: null });
   const set = <K extends keyof ProposalIn>(k: K, v: ProposalIn[K]) => setF((p) => ({ ...p, [k]: v }));
   const m = useMutation({
     mutationFn: () => apiPost<Challenge>("/proposals", { ...f, end_date: f.end_date || f.start_date }),
     onSuccess: () => {
       toast.success(t("challenges.proposed"));
       onOpenChange(false);
-      setF({ type: "cleanup", title: "", description: "", location: "Berlin", start_date: "", end_date: "", goal: 1 });
+      setF({ type: "cleanup", title: "", description: "", location: "Berlin", start_date: "", end_date: "", goal: 1, district: null, lat: null, lng: null });
       void qc.invalidateQueries({ queryKey: ["proposals"] });
       void qc.invalidateQueries({ queryKey: ["my-parts"] });
     },
@@ -37,7 +38,7 @@ function ProposeDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o
   });
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg bg-surface" data-testid="propose-dialog">
+      <DialogContent className="max-h-[90dvh] max-w-lg overflow-y-auto bg-surface" data-testid="propose-dialog">
         <DialogHeader>
           <DialogTitle className="font-serif text-2xl">{t("challenges.proposeTitle")}</DialogTitle>
           <DialogDescription>{t("challenges.proposeText")}</DialogDescription>
@@ -82,6 +83,9 @@ function ProposeDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o
             <div className="space-y-1.5">
               <Label>{t("challenges.fEnd")}</Label>
               <Input type="date" value={f.end_date} onChange={(e) => set("end_date", e.target.value)} data-testid="propose-end-input" />
+            </div>
+            <div className="col-span-2">
+              <PinPicker testPrefix="propose" value={{ district: f.district, lat: f.lat, lng: f.lng }} onChange={(p) => setF((x) => ({ ...x, ...p }))} />
             </div>
             {f.type !== "cleanup" && (
               <div className="col-span-2 space-y-1.5">

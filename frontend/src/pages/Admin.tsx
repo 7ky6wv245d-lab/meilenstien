@@ -13,10 +13,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import PinPicker from "@/components/PinPicker";
 
 const EMPTY: ChallengeIn = {
   type: "run", title_de: "", title_en: "", description_de: "", description_en: "", location: "Berlin",
-  start_date: "", end_date: "", goal: 10, voucher_partner: null, cover_image: null, status: "open",
+  start_date: "", end_date: "", goal: 10, voucher_partner: null, cover_image: null, district: null, lat: null, lng: null, status: "open",
 };
 
 function useInvalidate() {
@@ -59,6 +60,9 @@ function CreateChallenge() {
       <div className="space-y-1.5"><Label>{t("challenges.fEnd")}</Label><Input type="date" value={f.end_date} onChange={(e) => set("end_date", e.target.value)} data-testid="admin-end" /></div>
       <div className="space-y-1.5"><Label>{t("admin.partner")}</Label><Input value={f.voucher_partner ?? ""} onChange={(e) => set("voucher_partner", e.target.value || null)} data-testid="admin-partner" /></div>
       <div className="space-y-1.5"><Label>{t("admin.cover")}</Label><Input value={f.cover_image ?? ""} onChange={(e) => set("cover_image", e.target.value || null)} data-testid="admin-cover" /></div>
+      <div className="md:col-span-2">
+        <PinPicker testPrefix="admin" value={{ district: f.district, lat: f.lat, lng: f.lng }} onChange={(p) => setF((x) => ({ ...x, ...p }))} />
+      </div>
       <Button type="submit" className="md:col-span-2 md:justify-self-start" disabled={m.isPending} data-testid="admin-create-submit">{t("admin.create")}</Button>
     </form>
   );
@@ -80,7 +84,7 @@ function ChallengeRow({ c }: { c: Challenge }) {
   return (
     <li className="flex flex-wrap items-center gap-3 px-4 py-3" data-testid={`admin-challenge-${c.id}`}>
       <Badge variant="outline">{t(`types.${c.type}`)}</Badge>
-      <span className="min-w-0 flex-1 truncate">{title(c)}</span>
+      <span className="min-w-0 flex-1 truncate">{title(c)}{c.district && <span className="ml-2 text-xs text-muted-foreground">· {c.district}</span>}</span>
       <span className="tnum text-xs text-muted-foreground">{fmtDate(c.start_date)} · {c.participant_count} {t("common.participants")}</span>
       <Badge variant={c.status === "open" ? "default" : "secondary"}>{c.status}</Badge>
       {c.status === "open" ? <StatusButton c={c} to="archived" label={t("admin.archive")} /> : c.status !== "proposed" && <StatusButton c={c} to="open" label={t("admin.reopen")} />}

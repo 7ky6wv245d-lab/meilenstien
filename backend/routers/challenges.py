@@ -7,6 +7,8 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from lib.dates import today_iso
 from lib.db import db
+from lib.geo import resolve
+from lib.progression import levels_for
 from lib.members import current_member, optional_member
 from lib.rewards import complete_participation
 from models.core import (Challenge, ChallengeDetail, CompletionResult, Participant, Participation,
@@ -52,7 +54,9 @@ async def list_proposals():
 async def propose(body: ProposalIn, member: dict = Depends(current_member)):
     if body.end_date < body.start_date:
         raise HTTPException(status_code=400, detail="End date before start date")
+    district, lat, lng = resolve(body.district, body.lat, body.lng)
     ch = Challenge(
+        district=district, lat=lat, lng=lng,
         type=body.type, title_de=body.title, title_en=body.title, description_de=body.description,
         description_en=body.description, location=body.location, start_date=body.start_date,
         end_date=body.end_date, goal=1 if body.type == "cleanup" else body.goal, unit=UNIT[body.type],
@@ -70,9 +74,11 @@ async def challenge_detail(challenge_id: str, member: Optional[dict] = Depends(o
     users = {u["user_id"]: u for u in await db.users.find(
         {"user_id": {"$in": [p["user_id"] for p in parts]}}, {"_id": 0, "user_id": 1, "game_name": 1, "avatar": 1}
     ).to_list(500)}
+    levels = await levels_for([p["user_id"] for p in parts]) if parts else {}
     participants = [Participant(game_name=users.get(p["user_id"], {}).get("game_name", "—"),
                                 avatar=users.get(p["user_id"], {}).get("avatar", ""),
-                                progress=p.get("progress", 0), completed=p.get("completed", False)) for p in parts]
+                                progress=p.get("progress", 0), completed=p.get("completed", False),
+                                level=levels.get(p["user_id"], 1)) for p in parts]
     me = next((Participation(**p) for p in parts if member and p["user_id"] == member["user_id"]), None)
     return ChallengeDetail(challenge=ch, participants=participants, me=me)
 

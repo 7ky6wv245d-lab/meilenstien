@@ -25,7 +25,8 @@ export function unitLabel(u: Unit | string): string {
 }
 
 export function timeAgo(iso: string): string {
-  const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+  const hasTz = /[zZ]|[+-]\d{2}:?\d{2}$/.test(iso);
+  const diff = Math.max(0, (Date.now() - new Date(hasTz ? iso : iso + "Z").getTime()) / 1000);
   const rtf = new Intl.RelativeTimeFormat(i18n.language, { numeric: "auto" });
   if (diff < 3600) return rtf.format(-Math.max(1, Math.round(diff / 60)), "minute");
   if (diff < 86400) return rtf.format(-Math.round(diff / 3600), "hour");

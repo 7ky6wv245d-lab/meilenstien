@@ -12,6 +12,24 @@ export interface Me {
   lang: string;
   joined_count: number;
   completed_count: number;
+  character: Character;
+}
+
+export interface Attributes {
+  stamina: number;
+  care: number;
+  persistence: number;
+  community: number;
+}
+
+export interface Character {
+  level: number;
+  xp: number;
+  level_floor: number;
+  next_level: number | null;
+  attributes: Attributes;
+  badges: string[];
+  districts: string[];
 }
 
 export interface Challenge {
@@ -32,6 +50,9 @@ export interface Challenge {
   voucher_partner: string | null;
   medal_gated: boolean;
   cover_image: string | null;
+  district: string | null;
+  lat: number | null;
+  lng: number | null;
   participant_count: number;
   created_at: string;
 }
@@ -48,6 +69,9 @@ export interface ChallengeIn {
   goal: number;
   voucher_partner: string | null;
   cover_image: string | null;
+  district: string | null;
+  lat: number | null;
+  lng: number | null;
   status: ChallengeStatus;
 }
 
@@ -59,6 +83,9 @@ export interface ProposalIn {
   start_date: string;
   end_date: string;
   goal: number;
+  district: string | null;
+  lat: number | null;
+  lng: number | null;
 }
 
 export interface Participation {
@@ -70,6 +97,7 @@ export interface Participation {
   joined_at: string;
   completed_at: string | null;
   certificate_id: string | null;
+  imported_steps: number;
 }
 
 export interface Participant {
@@ -77,6 +105,7 @@ export interface Participant {
   avatar: string;
   progress: number;
   completed: boolean;
+  level: number;
 }
 
 export interface ChallengeDetail {
@@ -118,6 +147,7 @@ export interface CompletionResult {
   participation: Participation;
   certificate: Certificate | null;
   voucher: Voucher | null;
+  level_up: number | null;
 }
 
 export interface VoucherMintIn {
@@ -208,4 +238,58 @@ export interface PromoIn {
   code: string;
   partner: string;
   description: string;
+}
+
+export interface DistrictImpact {
+  name: string;
+  completions: number;
+  cleanups: number;
+  km: number;
+  steps: number;
+  active_challenges: number;
+}
+
+export interface MapPin {
+  id: string;
+  type: ChallengeType;
+  title_de: string;
+  title_en: string;
+  lat: number;
+  lng: number;
+  district: string | null;
+}
+
+export interface Impact {
+  districts: DistrictImpact[];
+  pins: MapPin[];
+}
+
+export interface ActivityItem {
+  kind: "completed" | "joined";
+  game_name: string;
+  avatar: string;
+  level: number;
+  challenge_id: string;
+  challenge_title_de: string;
+  challenge_title_en: string;
+  challenge_type: ChallengeType;
+  district: string | null;
+  at: string;
+}
+
+export interface CreditedChallenge {
+  challenge_id: string;
+  title_de: string;
+  title_en: string;
+  added: number;
+  completed: boolean;
+}
+
+export interface StepImportResult {
+  days: number;
+  total_steps: number;
+  first_day: string | null;
+  last_day: string | null;
+  credited: CreditedChallenge[];
+  level_up: number | null;
 }

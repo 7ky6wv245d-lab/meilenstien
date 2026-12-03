@@ -14,6 +14,10 @@ import { Input } from "@/components/ui/input";
 import DragToJoin from "@/components/DragToJoin";
 import ProgressRing from "@/components/ProgressRing";
 import MedalReveal from "@/components/MedalReveal";
+import LevelAvatar from "@/components/LevelAvatar";
+import StepImport from "@/components/StepImport";
+import LevelUpDialog from "@/components/LevelUpDialog";
+import { buzz } from "@/lib/pwa";
 
 export default function ChallengeRoom() {
   const { id = "" } = useParams();
@@ -23,6 +27,7 @@ export default function ChallengeRoom() {
   const qc = useQueryClient();
   const [amount, setAmount] = useState("");
   const [reveal, setReveal] = useState<CompletionResult | null>(null);
+  const [levelUp, setLevelUp] = useState<number | null>(null);
 
   const q = useQuery({ queryKey: ["challenge", id], queryFn: () => apiGet<ChallengeDetail>(`/challenges/${id}`) });
   const refresh = () => {
@@ -34,15 +39,17 @@ export default function ChallengeRoom() {
   };
   const onDone = (r: CompletionResult) => {
     refresh();
+    buzz(r.certificate ? [30, 60, 30, 60, 90] : 25);
     if (r.certificate) {
       setReveal(r);
       void qc.invalidateQueries({ queryKey: ["certificates"] });
       void qc.invalidateQueries({ queryKey: ["vouchers"] });
-    } else toast.success(t("room.logged"));
+    } else if (r.level_up) setLevelUp(r.level_up);
+    else toast.success(t("room.logged"));
   };
   const onErr = (e: unknown) => toast.error(errorMessage(e, t("common.error")));
 
-  const join = useMutation({ mutationFn: () => apiPost<Participation>(`/challenges/${id}/join`), onSuccess: () => { toast.success(t("room.joined")); refresh(); }, onError: onErr });
+  const join = useMutation({ mutationFn: () => apiPost<Participation>(`/challenges/${id}/join`), onSuccess: () => { buzz(40); toast.success(t("room.joined")); refresh(); }, onError: onErr });
   const withdraw = useMutation({ mutationFn: () => apiPost(`/challenges/${id}/withdraw`), onSuccess: () => { toast(t("room.withdrawn")); refresh(); }, onError: onErr });
   const log = useMutation({
     mutationFn: (n: number) => apiPost<CompletionResult>(`/challenges/${id}/progress`, { amount: n }),
@@ -77,7 +84,7 @@ export default function ChallengeRoom() {
           <span className="text-xs uppercase tracking-[0.25em] text-copper">{t(`types.${c.type}`)}{!c.official && ` · ${t("challenges.tabProposals")}`}</span>
           <h1 className="mt-2 max-w-3xl font-serif text-4xl font-semibold md:text-6xl" data-testid="room-title">{title(c)}</h1>
           <div className="tnum mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1.5"><MapPin className="size-4" />{c.location}</span>
+            <span className="flex items-center gap-1.5"><MapPin className="size-4" />{c.location}{c.district && c.district !== c.location && ` · ${c.district}`}</span>
             <span className="flex items-center gap-1.5"><CalendarDays className="size-4" />{fmtDate(c.start_date)} – {fmtDate(c.end_date)}</span>
           </div>
         </div>
@@ -149,6 +156,12 @@ export default function ChallengeRoom() {
                 </div>
               </div>
             )}
+            {me && !me.completed && c.unit === "steps" && c.status === "open" && (
+              <div className="mt-8 border-t border-border pt-6">
+                <p className="mb-2 font-serif text-lg">{t("steps.title")}</p>
+                <StepImport compact />
+              </div>
+            )}
             {me && !me.completed && (
               <button onClick={() => withdraw.mutate()} className="mt-6 text-xs text-muted-foreground underline-offset-4 hover:text-destructive hover:underline" data-testid="room-withdraw-button">
                 {t("room.withdraw")}
@@ -174,7 +187,7 @@ export default function ChallengeRoom() {
             <ul className="space-y-1">
               {participants.map((p, i) => (
                 <li key={i} className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-surface">
-                  <img src={p.avatar} alt="" className="size-9 rounded-full object-cover ring-1 ring-copper/40" />
+                  <LevelAvatar src={p.avatar} level={p.level} size={36} />
                   <span className="flex-1 truncate font-serif text-sm italic">{p.game_name}</span>
                   {p.completed ? (
                     <Award className="size-4 text-copper" />
@@ -188,6 +201,7 @@ export default function ChallengeRoom() {
         </aside>
       </div>
       <MedalReveal result={reveal} onClose={() => setReveal(null)} />
+      <LevelUpDialog level={levelUp} onClose={() => setLevelUp(null)} />
     </div>
   );
 }

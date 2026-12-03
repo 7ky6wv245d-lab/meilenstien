@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from lib.db import db
+from lib.progression import character
 from lib.members import IN_ENV, RANK, ROLES, current_member, effective_role, require_role
 from models.core import Me, MeUpdate, Participation, RoleIn, Stats, UserRow, UsersPage
 
@@ -13,7 +14,8 @@ async def _me(member: dict) -> Me:
     joined = await db.participations.count_documents({"user_id": member["user_id"]})
     done = await db.participations.count_documents({"user_id": member["user_id"], "completed": True})
     return Me(user_id=member["user_id"], role=member["role"], game_name=member["game_name"],
-              avatar=member["avatar"], lang=member.get("lang", "de"), joined_count=joined, completed_count=done)
+              avatar=member["avatar"], lang=member.get("lang", "de"), joined_count=joined, completed_count=done,
+              character=await character(member["user_id"]))
 
 
 @router.get("/me", response_model=Me)

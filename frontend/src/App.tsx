@@ -10,6 +10,7 @@ import Atelier from "@/pages/Atelier";
 import Admin from "@/pages/Admin";
 import CertificatePage from "@/pages/CertificatePage";
 import AuthPage from "@/pages/AuthPage";
+import MapPage from "@/pages/MapPage";
 import "@/i18n";
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/challenges" element={<Challenges />} />
           <Route path="/challenges/:id" element={<ChallengeRoom />} />
           <Route path="/community" element={<Community />} />
+          <Route path="/map" element={<MapPage />} />
           <Route path="/certificate/:id" element={<CertificatePage />} />
           <Route path="/atelier" element={<Protected><Atelier /></Protected>} />
           <Route path="/admin" element={<Protected><Admin /></Protected>} />

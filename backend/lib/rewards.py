@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pymongo import ReturnDocument
 
 from lib.db import db
+from lib.progression import level_for
 from models.core import Certificate, Challenge, CompletionResult, Participation, Voucher
 
 
@@ -15,6 +16,7 @@ async def complete_participation(member: dict, challenge: Challenge, part: Parti
         return CompletionResult(participation=part, certificate=Certificate(**cert) if cert else None,
                                 voucher=Voucher(**voucher) if voucher else None)
 
+    before = await level_for(member["user_id"])
     now = datetime.now(timezone.utc)
     seq = await db.counters.find_one_and_update({"_id": "certificate"}, {"$inc": {"n": 1}}, upsert=True,
                                                 return_document=ReturnDocument.AFTER)
@@ -37,4 +39,6 @@ async def complete_participation(member: dict, challenge: Challenge, part: Parti
             {"$set": {"assigned_to": member["user_id"], "assigned_at": now, "challenge_id": challenge.id}},
             projection={"_id": 0}, return_document=ReturnDocument.AFTER, sort=[("created_at", 1)])
         voucher = Voucher(**doc) if doc else None
-    return CompletionResult(participation=part, certificate=cert, voucher=voucher)
+    after = await level_for(member["user_id"])
+    return CompletionResult(participation=part, certificate=cert, voucher=voucher,
+                            level_up=after if after > before else None)

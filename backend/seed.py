@@ -128,7 +128,53 @@ async def main():
             Promo(code="RADBAHN10", partner="Radbahn Café", description="10 % auf Kaffee für Plogger:innen.",
                   shared_by="Barde von Neukölln", avatar=PORTRAITS[7], user_id="seed_8").model_dump(),
         ])
+    await seed_geo_and_history(now)
     print("seeded")
+
+
+# Pins for the live challenges (district is computed from the pin).
+PINS = {
+    "Tempelhof Sonnenuntergang 10k": (52.4730, 13.4030), "Spreeufer Clean-up Sprint": (52.5025, 13.4430),
+    "100.000 Schritte Herbst-Challenge": (52.5200, 13.4050), "Tiergarten Plogging Morgen": (52.5145, 13.3501),
+    "Mauerweg Etappe I": (52.5350, 13.3900), "Grunewald Gehmeditation": (52.4700, 13.2500),
+    "Mondschein-Plogging Treptower Park": (52.4880, 13.4700),
+}
+# Finished chapters across the city so the impact map, ticker and character levels feel alive.
+HISTORY = [
+    ("run", "Müggelsee Runde", "Müggelsee Loop", 12, (52.4370, 13.6450), 5),
+    ("cleanup", "Mauerpark Clean-up", "Mauerpark Clean-up", 1, (52.5430, 13.4020), 6),
+    ("cleanup", "Volkspark Friedrichshain Sammeltag", "Volkspark Friedrichshain Pick-up Day", 1, (52.5280, 13.4350), 4),
+    ("run", "Zitadelle Spandau Lauf", "Spandau Citadel Run", 8, (52.5410, 13.2120), 3),
+    ("steps", "Lichtenberger Schrittwoche", "Lichtenberg Step Week", 40000, (52.5150, 13.4990), 4),
+    ("cleanup", "Landwehrkanal Clean-up", "Landwehr Canal Clean-up", 1, (52.4960, 13.4150), 5),
+    ("run", "Schlosspark Charlottenburg 5k", "Charlottenburg Palace Park 5k", 5, (52.5250, 13.2950), 3),
+    ("steps", "Wedding Kiezspaziergang", "Wedding Neighbourhood Walk", 25000, (52.5500, 13.3600), 3),
+]
+
+
+async def seed_geo_and_history(now: datetime):
+    from lib.geo import district_at
+    from models.core import Certificate
+    for t, (lat, lng) in PINS.items():
+        await db.challenges.update_one({"title_de": t, "lat": None}, {"$set": {"lat": lat, "lng": lng, "district": district_at(lat, lng)}})
+        await db.challenges.update_one({"title_de": t, "lat": {"$exists": False}}, {"$set": {"lat": lat, "lng": lng, "district": district_at(lat, lng)}})
+    for hi, (ctype, tde, ten, goal, (lat, lng), n) in enumerate(HISTORY):
+        if await db.challenges.find_one({"title_de": tde}):
+            continue
+        unit = {"run": "km", "steps": "steps", "cleanup": "rsvp"}[ctype]
+        ch = Challenge(type=ctype, title_de=tde, title_en=ten, location=tde, start_date=d(-40 + hi), end_date=d(-30 + hi),
+                       goal=goal, unit=unit, status="archived", district=district_at(lat, lng), lat=lat, lng=lng, participant_count=n)
+        await db.challenges.insert_one(ch.model_dump())
+        for k, (uid, name, idx) in enumerate(PERSONAS[hi % 4: hi % 4 + n]):
+            done_at = now - timedelta(hours=5 * hi + k * 2 + 1)
+            seq = await db.counters.find_one_and_update({"_id": "certificate"}, {"$inc": {"n": 1}}, upsert=True, return_document=True)
+            cert = Certificate(serial=f"MS-{now.year}-{seq['n']:05d}", user_id=uid, game_name=name, avatar=PORTRAITS[idx],
+                               challenge_id=ch.id, challenge_title_de=tde, challenge_title_en=ten, challenge_type=ctype,
+                               goal=goal, unit=unit, location=tde, issued_at=done_at)
+            await db.certificates.insert_one({**cert.model_dump(), "seed": True})
+            await db.participations.insert_one({"id": f"{ch.id}-{uid}", "challenge_id": ch.id, "user_id": uid, "progress": goal,
+                                                "completed": True, "joined_at": done_at - timedelta(days=3), "completed_at": done_at,
+                                                "certificate_id": cert.id, "imported_steps": 0})
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { motion } from "motion/react";
 import { toast } from "sonner";
 import { Copy, Download, ExternalLink, Lock, Ticket } from "lucide-react";
 import { apiGet, apiPost, errorMessage } from "@/lib/api";
@@ -13,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import CertificateArt from "@/components/CertificateArt";
+import CharacterSheet from "@/components/CharacterSheet";
+import StepImport from "@/components/StepImport";
 
 function copy(text: string, msg: string) {
   void navigator.clipboard?.writeText(text).then(() => toast.success(msg)).catch(() => undefined);
@@ -96,18 +97,7 @@ export default function Atelier() {
 
   return (
     <div className="mx-auto max-w-[1280px] px-5 pt-14 md:px-8">
-      <div className="flex flex-col gap-8 md:flex-row md:items-center">
-        {me && (
-          <motion.img initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} src={me.avatar} alt="" className="size-28 rounded-full object-cover ring-2 ring-copper/60 shadow-[0_12px_32px_rgba(0,0,0,0.6)]" data-testid="atelier-avatar" />
-        )}
-        <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-copper">{t("atelier.persona")}</p>
-          <h1 className="mt-1 font-serif text-4xl font-semibold italic md:text-5xl" data-testid="atelier-game-name">{me?.game_name ?? "…"}</h1>
-          <p className="tnum mt-3 text-sm text-muted-foreground" data-testid="atelier-counts">
-            {t("atelier.joined")}: {me?.joined_count ?? 0} · {t("atelier.completed")}: {me?.completed_count ?? 0}
-          </p>
-        </div>
-      </div>
+      {me && <CharacterSheet me={me} />}
 
       {/* Active chapters */}
       <section className="mt-14" data-testid="atelier-chapters">
@@ -134,6 +124,8 @@ export default function Atelier() {
           </ul>
         )}
       </section>
+
+      <section className="mt-12"><StepImport /></section>
 
       {/* Certificates */}
       <section className="mt-16" data-testid="atelier-certificates">

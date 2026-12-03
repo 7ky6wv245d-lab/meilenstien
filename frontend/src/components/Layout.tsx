@@ -2,7 +2,9 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-do
 import { Show, useClerk } from "@clerk/react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "motion/react";
-import { Compass, Flag, LogOut, Shield, Sparkles, Users } from "lucide-react";
+import { Compass, Flag, LogOut, Map, Shield, Sparkles, Users } from "lucide-react";
+import LevelAvatar from "@/components/LevelAvatar";
+import { InstallBanner, InstallButton } from "@/components/InstallPrompt";
 import { useQueryClient } from "@tanstack/react-query";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { buttonVariants } from "@/components/ui/button";
@@ -44,7 +46,7 @@ function PersonaMenu() {
         className="flex items-center gap-2 rounded-full border border-border bg-surface py-1 pl-1 pr-3 transition-colors duration-200 hover:border-copper/60"
       >
         {me ? (
-          <img src={me.avatar} alt="" className="size-7 rounded-full object-cover ring-1 ring-copper/50" />
+          <LevelAvatar src={me.avatar} level={me.character.level} size={28} testId="header-level-avatar" />
         ) : (
           <span className="size-7 rounded-full bg-surface-2" />
         )}
@@ -61,6 +63,8 @@ function PersonaMenu() {
             <Shield className="size-4" /> {t("nav.admin")}
           </DropdownMenuItem>
         )}
+        <DropdownMenuSeparator />
+        <div className="px-1 py-1"><InstallButton className="h-8 w-full justify-start border-0 px-2 text-sm" /></div>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           data-testid="menu-sign-out"
@@ -80,6 +84,7 @@ const NAV = [
   { to: "/", key: "manifesto", icon: Compass, end: true },
   { to: "/challenges", key: "challenges", icon: Flag, end: false },
   { to: "/community", key: "community", icon: Users, end: false },
+  { to: "/map", key: "map", icon: Map, end: false },
   { to: "/atelier", key: "atelier", icon: Sparkles, end: false },
 ];
 
@@ -164,7 +169,7 @@ export default function Layout() {
         </div>
       </footer>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-border bg-background/90 backdrop-blur-xl md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
         {NAV.map((n) => (
           <NavLink
             key={n.to}
@@ -176,10 +181,11 @@ export default function Layout() {
             }
           >
             <n.icon className="size-5" />
-            {t(`nav.${n.key}`)}
+            <span className="max-w-full truncate px-1">{t(`nav.${n.key}`)}</span>
           </NavLink>
         ))}
       </nav>
+      <InstallBanner />
       <Toaster richColors />
     </div>
   );

@@ -24,6 +24,23 @@ class Persona(BaseModel):
     avatar: str
 
 
+class Attributes(BaseModel):
+    stamina: int = 0  # Ausdauer — km run
+    care: int = 0  # Fürsorge — clean-ups
+    persistence: int = 0  # Beständigkeit — steps
+    community: int = 0  # Gemeinschaft — posts + kudos received
+
+
+class Character(BaseModel):
+    level: int = 1
+    xp: int = 0
+    level_floor: int = 0
+    next_level: Optional[int] = None  # XP needed for the next level, None at max
+    attributes: Attributes = Attributes()
+    badges: list[str] = []
+    districts: list[str] = []
+
+
 class Me(BaseModel):
     user_id: str
     role: str
@@ -32,6 +49,7 @@ class Me(BaseModel):
     lang: str = "de"
     joined_count: int = 0
     completed_count: int = 0
+    character: Character = Character()
 
 
 class MeUpdate(BaseModel):
@@ -56,6 +74,9 @@ class Challenge(BaseModel):
     voucher_partner: Optional[str] = None
     medal_gated: bool = True
     cover_image: Optional[str] = None
+    district: Optional[str] = None  # one of the 12 Berlin Bezirke
+    lat: Optional[float] = None
+    lng: Optional[float] = None
     participant_count: int = 0
     created_at: datetime = Field(default_factory=_now)
 
@@ -72,6 +93,9 @@ class ChallengeIn(BaseModel):
     goal: float = Field(default=1, gt=0)
     voucher_partner: Optional[str] = None
     cover_image: Optional[str] = None
+    district: Optional[str] = None
+    lat: Optional[float] = None
+    lng: Optional[float] = None
     status: ChallengeStatus = "open"
 
 
@@ -83,6 +107,9 @@ class ProposalIn(BaseModel):
     start_date: str
     end_date: str
     goal: float = Field(default=1, gt=0)
+    district: Optional[str] = None
+    lat: Optional[float] = None
+    lng: Optional[float] = None
 
 
 class Participation(BaseModel):
@@ -94,6 +121,7 @@ class Participation(BaseModel):
     joined_at: datetime = Field(default_factory=_now)
     completed_at: Optional[datetime] = None
     certificate_id: Optional[str] = None
+    imported_steps: float = 0  # steps credited from health-export imports
 
 
 class Participant(BaseModel):
@@ -101,6 +129,7 @@ class Participant(BaseModel):
     avatar: str
     progress: float
     completed: bool
+    level: int = 1
 
 
 class ChallengeDetail(BaseModel):
@@ -146,6 +175,61 @@ class CompletionResult(BaseModel):
     participation: Participation
     certificate: Optional[Certificate] = None
     voucher: Optional[Voucher] = None
+    level_up: Optional[int] = None  # the new level, when this completion raised it
+
+
+class DistrictImpact(BaseModel):
+    name: str
+    completions: int = 0
+    cleanups: int = 0
+    km: float = 0
+    steps: int = 0
+    active_challenges: int = 0
+
+
+class MapPin(BaseModel):
+    id: str
+    type: ChallengeType
+    title_de: str
+    title_en: str
+    lat: float
+    lng: float
+    district: Optional[str] = None
+
+
+class Impact(BaseModel):
+    districts: list[DistrictImpact]
+    pins: list[MapPin]
+
+
+class ActivityItem(BaseModel):
+    kind: Literal["completed", "joined"]
+    game_name: str
+    avatar: str
+    level: int = 1
+    challenge_id: str
+    challenge_title_de: str
+    challenge_title_en: str
+    challenge_type: ChallengeType
+    district: Optional[str] = None
+    at: datetime
+
+
+class CreditedChallenge(BaseModel):
+    challenge_id: str
+    title_de: str
+    title_en: str
+    added: int
+    completed: bool
+
+
+class StepImportResult(BaseModel):
+    days: int
+    total_steps: int
+    first_day: Optional[str] = None
+    last_day: Optional[str] = None
+    credited: list[CreditedChallenge] = []
+    level_up: Optional[int] = None
 
 
 class VoucherMintIn(BaseModel):

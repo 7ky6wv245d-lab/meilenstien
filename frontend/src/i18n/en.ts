@@ -1,7 +1,7 @@
 import type { Dict } from "./de";
 
 const en: Dict = {
-  nav: { manifesto: "Manifesto", challenges: "Challenges", community: "Community", atelier: "My Atelier", admin: "Guild", signIn: "Sign in", signUp: "Join", signOut: "Sign out" },
+  nav: { manifesto: "Manifesto", challenges: "Challenges", community: "Community", map: "Map", atelier: "My Atelier", admin: "Guild", signIn: "Sign in", signUp: "Join", signOut: "Sign out" },
   common: { loading: "One moment …", offline: "Not reachable right now. Try again shortly.", cancel: "Cancel", save: "Save", send: "Send", copy: "Copy", copied: "Copied", participants: "Participants", by: "by", signInToAct: "Sign in to take part", error: "Something went wrong" },
   types: { all: "All", run: "Running", cleanup: "Clean-up", steps: "Steps" },
   units: { km: "km", steps: "steps", rsvp: "attendance" },
@@ -77,5 +77,35 @@ const en: Dict = {
     role: "Role", denied: "This area is for the guild only.", pending: "Pending proposals", members: "Members",
   },
   auth: { side: "Joining means: receive a guild name, choose a challenge, set off." },
+  levels: { "1": "Novice", "2": "Wanderer", "3": "Companion", "4": "Keeper", "5": "Pioneer", "6": "Master", "7": "Sage", "8": "Legend", "9": "Myth", "10": "Spirit of the City" },
+  character: {
+    title: "Your character", level: "Level {{n}}", xp: "{{xp}} XP", toNext: "{{n}} XP to level {{l}}", max: "Highest level reached",
+    attributes: "Attributes", stamina: "Stamina", care: "Care", persistence: "Persistence", community: "Community",
+    staminaHint: "grows with kilometres run", careHint: "grows with every clean-up", persistenceHint: "grows with your steps", communityHint: "grows with posts and applause",
+    badges: "Badges", districts: "Districts marked: {{n}} / 12", howXp: "You earn XP from finished chapters (clean-ups count most), posts and applause.",
+    levelUp: "Level {{n}} reached", levelUpSub: "Your character grows — you are now {{name}}.", evolve: "Next transformation at level {{n}}",
+  },
+  badges: {
+    first_chapter: ["First chapter", "Finished a challenge"], first_cleanup: ["Hand of the city", "First clean-up"],
+    marathon: ["Marathon heart", "Ran 42 km"], steps_100k: ["Hundred thousand", "100,000 steps"],
+    three_districts: ["Kiez wanderer", "Active in 3 districts"], voice: ["Voice", "First post on the wall"],
+    beloved: ["Beloved", "Received 10 applause"], explorer: ["Explorer", "Finished 5 chapters"],
+  },
+  map: {
+    nav: "Map", title: "Berlin glows", subtitle: "Every finished clean-up and run makes its district glow a little brighter.",
+    completions: "Finished", cleanups: "Clean-ups", km: "km", steps: "Steps", active: "Open challenges", dark: "Still dark — who lights the first light here?",
+    legend: "Dark → bright: more shared chapters", open: "Open challenge", pick: "Choose district", pin: "Or tap the map to drop a pin",
+    pinSet: "Pin dropped in {{d}}", outside: "This point is outside Berlin", clear: "Remove pin", district: "District", none: "No district",
+    landingTitle: "The city as a game board", landingText: "Twelve districts, one community. Wherever we run and collect together, Berlin begins to glow.", full: "Full map",
+  },
+  ticker: { completed: "finished “{{c}}”", joined: "joined “{{c}}”", live: "Live" },
+  quest: { title: "City quest", text: "Together {{goal}} km for Berlin", done: "{{n}} km done" },
+  steps: {
+    title: "Import steps", text: "Upload your health app export — your steps are credited to your step challenges automatically (from the day you joined).",
+    button: "Choose export file", reading: "Reading …", ios: "iPhone: Health app → profile picture → “Export All Health Data” → upload export.zip here.",
+    android: "Android: Health Connect or your fitness app → export data as CSV (date + steps columns) → upload here.",
+    result: "{{days}} days read · {{steps}} steps", credited: "+{{n}} steps for “{{c}}”", nothing: "No new steps for your open challenges.", completedOne: "Finished: “{{c}}”",
+  },
+  install: { button: "Install app", title: "Meilenstein on your phone", text: "Install Meilenstein on your home screen — full screen, quick start, like a real app.", ios: "On iPhone: tap the Share icon → “Add to Home Screen”.", later: "Later", done: "Installed" },
 };
 export default en;

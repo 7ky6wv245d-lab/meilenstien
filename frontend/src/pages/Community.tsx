@@ -11,6 +11,7 @@ import { useMe } from "@/lib/hooks";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import PostCard from "@/components/PostCard";
+import ActivityTicker from "@/components/ActivityTicker";
 import { cn } from "@/lib/utils";
 import { title } from "@/lib/format";
 
@@ -117,6 +118,7 @@ export default function Community() {
       <h1 className="font-serif text-4xl font-semibold md:text-5xl" data-testid="community-title">{t("community.title")}</h1>
       <p className="mt-3 max-w-lg text-muted-foreground">{t("community.subtitle")}</p>
 
+      <div className="-mx-5 mt-8 md:-mx-8"><ActivityTicker /></div>
       <div className="mt-10 grid gap-10 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <Show when="signed-in">

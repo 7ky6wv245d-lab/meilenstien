@@ -14,7 +14,12 @@ import { buttonVariants } from "@/components/ui/button";
 import ChallengeCard from "@/components/ChallengeCard";
 import DragToJoin from "@/components/DragToJoin";
 import PostCard from "@/components/PostCard";
+import ActivityTicker from "@/components/ActivityTicker";
+import ImpactMap from "@/components/ImpactMap";
+import { InstallButton } from "@/components/InstallPrompt";
 import { cn } from "@/lib/utils";
+
+const QUEST_KM = 1000;
 
 const fade = {
   initial: { opacity: 0, y: 24 },
@@ -105,8 +110,21 @@ export default function Landing() {
             </div>
           ))}
         </motion.div>
-        <p className="mt-3 text-xs text-muted-foreground">{t("landing.impact")}</p>
+        <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-center">
+          <p className="text-xs text-muted-foreground md:w-1/3">{t("landing.impact")}</p>
+          <div className="flex-1" data-testid="city-quest">
+            <div className="flex items-baseline justify-between text-xs">
+              <span className="uppercase tracking-[0.2em] text-copper">{t("quest.title")} · {t("quest.text", { goal: fmtNum(QUEST_KM) })}</span>
+              <span className="tnum text-muted-foreground" data-testid="city-quest-value">{t("quest.done", { n: fmtNum(s?.km ?? 0) })}</span>
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-2">
+              <motion.div className="h-full rounded-full bg-gradient-to-r from-[#52b788] to-copper" initial={{ width: 0 }} whileInView={{ width: `${Math.min(100, ((s?.km ?? 0) / QUEST_KM) * 100)}%` }} viewport={{ once: true }} transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }} />
+            </div>
+          </div>
+        </div>
       </section>
+
+      <div className="mt-16"><ActivityTicker /></div>
 
       {/* Manifesto */}
       <section className="mx-auto mt-28 grid max-w-[1280px] gap-12 px-5 md:grid-cols-12 md:px-8" data-testid="manifesto-section">
@@ -155,6 +173,20 @@ export default function Landing() {
         </section>
       )}
 
+      {/* Impact map */}
+      <section className="mx-auto mt-28 max-w-[1280px] px-5 md:px-8" data-testid="landing-map-section">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <motion.div {...fade}>
+            <h2 className="font-serif text-3xl font-semibold md:text-4xl">{t("map.landingTitle")}</h2>
+            <p className="mt-3 max-w-xl text-foreground/75">{t("map.landingText")}</p>
+          </motion.div>
+          <Link to="/map" className="flex items-center gap-1 text-sm text-copper hover:underline" data-testid="landing-to-map">
+            {t("map.full")} <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
+        <ImpactMap height={460} interactive={false} />
+      </section>
+
       {/* Upcoming */}
       <section className="mx-auto mt-24 max-w-[1280px] px-5 md:px-8" data-testid="upcoming-section">
         <div className="mb-8 flex items-end justify-between">
@@ -191,6 +223,25 @@ export default function Landing() {
           <h2 className="font-serif text-4xl font-semibold">{t("landing.personaTitle")}</h2>
           <p className="mt-5 max-w-lg leading-relaxed text-foreground/75">{t("landing.personaText")}</p>
           <p className="mt-6 font-serif text-xl italic text-copper">„Hüterin des Tiergartens", „Fährmann der Havel" …</p>
+          <p className="mt-6 max-w-lg text-sm text-muted-foreground">{t("character.howXp")}</p>
+          <div className="mt-5 flex gap-1.5" data-testid="landing-level-ladder">
+            {Array.from({ length: 10 }).map((_, i) => (
+              <motion.span key={i} title={t(`levels.${i + 1}`)} initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
+                className="w-6 origin-bottom rounded-sm bg-copper" style={{ height: 8 + i * 4, opacity: 0.3 + i * 0.07 }} />
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Install */}
+      <section className="mx-auto mt-28 max-w-[1280px] px-5 md:px-8" data-testid="landing-install-section">
+        <motion.div {...fade} className="flex flex-col items-start gap-5 rounded-xl border border-border bg-surface p-6 md:flex-row md:items-center md:p-8">
+          <img src="/icon-192.png" alt="" className="size-16 rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.6)]" />
+          <div className="flex-1">
+            <h3 className="font-serif text-2xl">{t("install.title")}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{t("install.text")}</p>
+          </div>
+          <InstallButton variant="default" className="rounded-full" />
         </motion.div>
       </section>
 

@@ -11,6 +11,8 @@ import { apiUpload } from "@/lib/api";
 import type { CompletionResult, Post } from "@/lib/types";
 import { MEDAL, title } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import Burst from "@/components/Burst";
+import { LevelUpBanner } from "@/components/LevelUpDialog";
 
 export default function MedalReveal({ result, onClose }: { result: CompletionResult | null; onClose: () => void }) {
   const { t } = useTranslation();
@@ -39,7 +41,8 @@ export default function MedalReveal({ result, onClose }: { result: CompletionRes
       <DialogContent className="max-w-md overflow-hidden border-copper/40 bg-surface p-0" data-testid="medal-reveal-dialog">
         <AnimatePresence>
           {cert && (
-            <div className="flex flex-col items-center px-6 pb-6 pt-10 text-center">
+            <div className="relative flex flex-col items-center px-6 pb-6 pt-10 text-center">
+              <Burst count={34} />
               <motion.div
                 initial={{ rotateY: 180, scale: 0.4, opacity: 0 }}
                 animate={{ rotateY: 0, scale: 1, opacity: 1 }}
@@ -57,6 +60,7 @@ export default function MedalReveal({ result, onClose }: { result: CompletionRes
                   {title({ title_de: cert.challenge_title_de, title_en: cert.challenge_title_en })}
                 </p>
               </motion.div>
+              {result?.level_up && <div className="mt-5 w-full"><LevelUpBanner level={result.level_up} /></div>}
               {result?.voucher && (
                 <motion.div
                   initial={{ opacity: 0 }}

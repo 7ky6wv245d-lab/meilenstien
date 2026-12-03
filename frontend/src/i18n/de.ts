@@ -1,5 +1,5 @@
 const de = {
-  nav: { manifesto: "Manifest", challenges: "Herausforderungen", community: "Gemeinschaft", atelier: "Mein Atelier", admin: "Gilde", signIn: "Anmelden", signUp: "Beitreten", signOut: "Abmelden" },
+  nav: { manifesto: "Manifest", challenges: "Herausforderungen", community: "Gemeinschaft", map: "Karte", atelier: "Mein Atelier", admin: "Gilde", signIn: "Anmelden", signUp: "Beitreten", signOut: "Abmelden" },
   common: { loading: "Einen Moment …", offline: "Gerade nicht erreichbar. Versuch es gleich noch einmal.", cancel: "Abbrechen", save: "Speichern", send: "Senden", copy: "Kopieren", copied: "Kopiert", participants: "Teilnehmende", by: "von", signInToAct: "Melde dich an, um mitzumachen", error: "Etwas ist schiefgelaufen" },
   types: { all: "Alle", run: "Laufen", cleanup: "Clean-up", steps: "Schritte" },
   units: { km: "km", steps: "Schritte", rsvp: "Teilnahme" },
@@ -75,6 +75,36 @@ const de = {
     role: "Rolle", denied: "Dieser Bereich ist nur für die Gilde.", pending: "Offene Vorschläge", members: "Mitglieder",
   },
   auth: { side: "Beitreten heißt: einen Gildennamen erhalten, eine Herausforderung wählen, losgehen." },
+  levels: { "1": "Novize", "2": "Wanderer", "3": "Gefährte", "4": "Hüter", "5": "Pionier", "6": "Meister", "7": "Weise", "8": "Legende", "9": "Mythos", "10": "Stadtgeist" },
+  character: {
+    title: "Dein Charakter", level: "Stufe {{n}}", xp: "{{xp}} EP", toNext: "Noch {{n}} EP bis Stufe {{l}}", max: "Höchste Stufe erreicht",
+    attributes: "Eigenschaften", stamina: "Ausdauer", care: "Fürsorge", persistence: "Beständigkeit", community: "Gemeinschaft",
+    staminaHint: "wächst mit gelaufenen Kilometern", careHint: "wächst mit jedem Clean-up", persistenceHint: "wächst mit deinen Schritten", communityHint: "wächst mit Beiträgen und Applaus",
+    badges: "Abzeichen", districts: "Bezirke geprägt: {{n}} / 12", howXp: "EP sammelst du durch vollendete Kapitel (Clean-ups zählen am meisten), Beiträge und Applaus.",
+    levelUp: "Stufe {{n}} erreicht", levelUpSub: "Dein Charakter wächst — du bist jetzt {{name}}.", evolve: "Nächste Verwandlung bei Stufe {{n}}",
+  },
+  badges: {
+    first_chapter: ["Erstes Kapitel", "Eine Herausforderung vollendet"], first_cleanup: ["Hand der Stadt", "Erstes Clean-up"],
+    marathon: ["Marathonherz", "42 km gelaufen"], steps_100k: ["Hunderttausend", "100.000 Schritte"],
+    three_districts: ["Kiezwanderer", "In 3 Bezirken aktiv"], voice: ["Stimme", "Erster Beitrag an der Wand"],
+    beloved: ["Geliebt", "10 Applaus erhalten"], explorer: ["Entdecker", "5 Kapitel vollendet"],
+  },
+  map: {
+    nav: "Karte", title: "Berlin leuchtet", subtitle: "Jedes vollendete Clean-up und jeder Lauf lässt seinen Bezirk heller leuchten.",
+    completions: "Vollendet", cleanups: "Clean-ups", km: "km", steps: "Schritte", active: "Offene Herausforderungen", dark: "Noch dunkel — wer entzündet hier das erste Licht?",
+    legend: "Dunkel → hell: mehr gemeinsame Kapitel", open: "Herausforderung öffnen", pick: "Bezirk wählen", pin: "Oder tippe auf die Karte, um einen Punkt zu setzen",
+    pinSet: "Punkt gesetzt in {{d}}", outside: "Dieser Punkt liegt außerhalb Berlins", clear: "Punkt entfernen", district: "Bezirk", none: "Kein Bezirk",
+    landingTitle: "Die Stadt als Spielbrett", landingText: "Zwölf Bezirke, eine Gemeinschaft. Wo wir gemeinsam laufen und sammeln, beginnt Berlin zu leuchten.", full: "Ganze Karte",
+  },
+  ticker: { completed: "hat „{{c}}“ vollendet", joined: "ist „{{c}}“ beigetreten", live: "Live" },
+  quest: { title: "Stadt-Quest", text: "Gemeinsam {{goal}} km für Berlin", done: "{{n}} km geschafft" },
+  steps: {
+    title: "Schritte importieren", text: "Lade den Export deiner Gesundheits-App hoch — deine Schritte werden automatisch deinen Schritt-Herausforderungen gutgeschrieben (ab dem Tag deines Beitritts).",
+    button: "Export-Datei wählen", reading: "Wird gelesen …", ios: "iPhone: Health-App → Profilbild → „Alle Gesundheitsdaten exportieren“ → export.zip hier hochladen.",
+    android: "Android: Health Connect bzw. deine Fitness-App → Daten als CSV exportieren (Spalten Datum + Schritte) → hier hochladen.",
+    result: "{{days}} Tage gelesen · {{steps}} Schritte", credited: "+{{n}} Schritte für „{{c}}“", nothing: "Keine neuen Schritte für deine offenen Herausforderungen.", completedOne: "Vollendet: „{{c}}“",
+  },
+  install: { button: "App installieren", title: "Meilenstein auf dem Handy", text: "Installiere Meilenstein auf deinem Startbildschirm — Vollbild, schneller Start, wie eine echte App.", ios: "Auf dem iPhone: Teilen-Symbol tippen → „Zum Home-Bildschirm“.", later: "Später", done: "Installiert" },
 };
 export default de;
 export type Dict = typeof de;

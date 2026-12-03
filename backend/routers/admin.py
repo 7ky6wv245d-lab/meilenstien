@@ -5,6 +5,7 @@ import secrets
 from fastapi import APIRouter, Depends, HTTPException
 
 from lib.db import db
+from lib.geo import resolve
 from lib.members import require_role
 from models.core import AdminOverview, Challenge, ChallengeIn, Post, Promo, Voucher, VoucherMintIn
 from routers.community import to_post
@@ -36,6 +37,7 @@ async def create_challenge(body: ChallengeIn, _: dict = Depends(admin_only)):
     if body.end_date < body.start_date:
         raise HTTPException(status_code=400, detail="End date before start date")
     data = body.model_dump()
+    data["district"], data["lat"], data["lng"] = resolve(body.district, body.lat, body.lng)
     if body.type == "cleanup":
         data["goal"] = 1
     ch = Challenge(**data, unit=UNIT[body.type], official=True)
@@ -49,6 +51,7 @@ async def update_challenge(challenge_id: str, body: ChallengeIn, _: dict = Depen
     if not doc:
         raise HTTPException(status_code=404, detail="Not found")
     data = body.model_dump()
+    data["district"], data["lat"], data["lng"] = resolve(body.district, body.lat, body.lng)
     data["unit"] = UNIT[body.type]
     if body.type == "cleanup":
         data["goal"] = 1

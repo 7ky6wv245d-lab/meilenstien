@@ -32,6 +32,7 @@ INDEXES: dict[str, list[IndexModel]] = {
               IndexModel([("hidden", ASCENDING), ("created_at", DESCENDING)], name="hidden_created")],
     "promos": [IndexModel([("hidden", ASCENDING), ("created_at", DESCENDING)], name="hidden_created")],
     "files": [IndexModel([("storage_path", ASCENDING)], name="storage_path")],
+    "step_days": [IndexModel([("user_id", ASCENDING), ("date", ASCENDING)], name="user_date", unique=True)],
 }
 
 

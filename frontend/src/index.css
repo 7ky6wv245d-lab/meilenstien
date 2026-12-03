@@ -57,6 +57,7 @@
     --animate-pulse-ring: pulse-ring 0.6s ease-out;
     --animate-drift: drift 18s ease-in-out infinite alternate;
     --animate-shine: shine 2.4s ease-in-out infinite;
+    --animate-marquee: marquee 60s linear infinite;
 }
 
 :root, .dark {
@@ -108,6 +109,18 @@
     from { transform: translate3d(0, 0, 0) rotate(0deg); }
     to { transform: translate3d(-24px, 12px, 0) rotate(4deg); }
 }
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+@keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(212,163,115,0.35)); }
+    50% { filter: drop-shadow(0 0 14px rgba(212,163,115,0.85)); }
+}
+@keyframes pin {
+    0%, 100% { stroke-width: 2; stroke-opacity: 1; }
+    50% { stroke-width: 7; stroke-opacity: 0.35; }
+}
 @keyframes shine {
     0%, 100% { opacity: 0.35; }
     50% { opacity: 0.9; }
@@ -135,3 +148,20 @@
   background-size: 3px 3px;
 }
 .tnum { font-variant-numeric: tabular-nums; }
+
+/* Impact map */
+.leaflet-container { font-family: inherit; background: var(--background); }
+.district-lit { animation: glow 3.2s ease-in-out infinite; }
+.pin-pulse { animation: pin 2.4s ease-in-out infinite; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #161b18; color: #f3f4f1; border: 1px solid #3e4c43; }
+.leaflet-popup-content { margin: 12px 14px; }
+.leaflet-tooltip.district-tip { background: #0e1111; color: #f3f4f1; border: 1px solid #3e4c43; box-shadow: none; font-size: 11px; }
+.leaflet-tooltip.district-tip::before { display: none; }
+.leaflet-control-attribution { background: rgba(14,17,17,0.7) !important; color: #7a857f !important; font-size: 9px; }
+.leaflet-control-attribution a { color: #9fb8ad !important; }
+.leaflet-bar a { background: #161b18; color: #f3f4f1; border-color: #3e4c43; }
+@media (prefers-reduced-motion: reduce) {
+  .district-lit, .pin-pulse, .animate-marquee { animation: none; }
+}
+/* OSM tiles re-toned to the dark earthy palette */
+.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(0.75) brightness(0.75) contrast(0.9); opacity: 0.55; }

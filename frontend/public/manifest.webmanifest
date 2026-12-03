@@ -1,0 +1,22 @@
+{
+  "name": "Meilenstein · Bewegung & Fürsorge",
+  "short_name": "Meilenstein",
+  "description": "Berliner Gemeinschaft für Laufen, Clean-ups und Schritte — mit Gildennamen, Stufen und Kunst-Urkunden.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1111",
+  "theme_color": "#0e1111",
+  "lang": "de",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Herausforderungen", "url": "/challenges" },
+    { "name": "Karte", "url": "/map" },
+    { "name": "Mein Charakter", "url": "/atelier" }
+  ]
+}
