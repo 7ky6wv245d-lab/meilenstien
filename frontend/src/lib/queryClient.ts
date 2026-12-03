@@ -1,4 +1,4 @@
 import { QueryClient } from "@tanstack/react-query";
 
-// Exported so lib/session can wipe it at session boundaries — cached data outlives logout.
+// Shared query client (cleared by Clerk sign-out flow in Layout).
 export const queryClient = new QueryClient();

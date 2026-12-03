@@ -1,0 +1,60 @@
+{
+  "iteration": 1,
+  "summary": "6 acceptance criteria exercised: 2 backend pytest files (both passed), 1 regression browser check across all core flows (passed), 1 public-preview smoke check (passed), 1 auth+lang-sync browser check (blocked by Clerk dev-mode step-up email-code challenge appearing intermittently/persistently on the shared test account after repeated automated sign-ins), 1 criterion verified purely by code inspection (admin status-preserve logic).",
+  "passed": 4,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {
+      "type": "test_automation_blocked",
+      "severity": "medium",
+      "detail": "The Clerk dev-mode 'Check your email' one-time-code challenge appeared repeatedly while testing the login + language-sync flow for test_member+clerk_test@example.com. The 6-box OTP widget could not be reliably filled via Playwright (click+type, pressSequentially, and native-value-setter + dispatchEvent('input') were all tried — digits never registered in the DOM). After ~20 sign-in attempts in this session the account now appears to require the email-code step on every attempt (likely Clerk's own risk/rate heuristic reacting to repeated automated logins), so the sign-in flow could not be completed in this iteration to exercise the live UI for 'Signed-in member's saved language is restored'. This is a test-automation/environment limitation, not a confirmed product defect. No further sign-in attempts were made against this account to avoid further rate-limiting or lockout risk.",
+      "recommendation": "Re-run the 'signin-lang-sync-and-atelier' browser check later (after the account's step-up requirement cools down), or provide a Clerk test-mode flag/backdoor that always returns the fixed 424242 code deterministically, or expose a non-Clerk dev login bypass for automated testing."
+    }
+  ],
+  "retest_needed": true,
+  "checks": [
+    {
+      "criterion": "Concurrent completion of the same participation mints only one certificate and at most one voucher",
+      "name": "test_tscheck_concurrent_completion_single_certificate.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "pytest: created TEST_ challenge+participation, ran complete_participation 5x via asyncio.gather -> exactly 1 certificate doc, participation.completed=true with certificate_id set, cert ids from all 5 results identical. 2 passed in 1.19s. Fixture rows cleaned up in finally block."
+    },
+    {
+      "criterion": "Champion perk agrees with the reigning crest (routers/rivalry.py reigning_crew vs GET /api/rivalry reigning)",
+      "name": "test_tscheck_rivalry_champion_consistency.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "pytest: GET /api/rivalry -> reigning.district='Neukölln' (200); routers.rivalry.reigning_crew() returned ('Neukölln', {5 user ids}); GET /api/posts (6 items) had champion=true entries; GET /api/activity (20 items) had champion=true entries."
+    },
+    {
+      "criterion": "Admin PUT /api/admin/challenges/{id} without a status field keeps the existing status",
+      "name": "code-inspection-admin-update-challenge",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "routers/admin.py update_challenge(): `if \"status\" not in body.model_fields_set: data.pop(\"status\")` before the $set update — confirmed in source at lines 49-61; pydantic model_fields_set correctly excludes 'status' from the $set payload when the client omits it, so an existing status (e.g. archived) is never overwritten with the schema default."
+    },
+    {
+      "criterion": "Signed-in member's saved language is restored (useLangSync in lib/hooks.ts, called in Layout)",
+      "name": "signin-lang-sync-and-atelier",
+      "lane": "browser",
+      "status": "blocked",
+      "evidence": "Code inspection confirms the wiring: frontend/src/lib/hooks.ts useLangSync() reads useMe() and calls i18n.changeLanguage(me.lang) once per session if it differs from the current UI language; Layout.tsx:93 calls useLangSync(). useLang().setLang() PATCHes /api/me {lang} when signed in. Browser verification blocked: repeated automated sign-in attempts against test_member+clerk_test@example.com triggered Clerk's dev-mode email one-time-code ('Check your email') step-up challenge, and the 6-digit OTP widget could not be filled via Playwright (tried click+type, pressSequentially, and native setter+dispatchEvent — digits never appeared in the inputs, confirmed via screenshot and DOM value reads). The challenge now appears on every attempt for this account in this session. See action_items."
+    },
+    {
+      "criterion": "No regressions in core flows after the fixes",
+      "name": "core-flows-no-errors",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Landing (hero 'Jeder Schritt'), /challenges grid (3 official challenge cards + proposals tab), challenge room, /community feed (Gemeinschaftswand with posts, activity ticker, vote widget), /map (Berlin districts map with crest markers, 'Amtierender Champion: Neukölln' panel, rivalry standings) all rendered without blank screens or console-fatal errors."
+    },
+    {
+      "criterion": "No regressions in core flows after the fixes (public ingress path)",
+      "name": "public-preview-landing",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "https://care-in-motion--6jqhbmgm.preview.emergentagent.com loaded the landing hero correctly through the public preview ingress."
+    }
+  ]
+}

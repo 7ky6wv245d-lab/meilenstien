@@ -9,7 +9,7 @@ import { PointerGlow, ScrollTrack } from "@/components/Interaction";
 import { useQueryClient } from "@tanstack/react-query";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { buttonVariants } from "@/components/ui/button";
-import { useLang, useMe } from "@/lib/hooks";
+import { useLang, useMe, useLangSync } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -90,6 +90,7 @@ const NAV = [
 ];
 
 export default function Layout() {
+  useLangSync();
   const { t } = useTranslation();
   const location = useLocation();
   const { data: me } = useMe();

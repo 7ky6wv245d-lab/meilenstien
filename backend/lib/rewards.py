@@ -18,6 +18,15 @@ async def complete_participation(member: dict, challenge: Challenge, part: Parti
 
     before = await level_for(member["user_id"])
     now = datetime.now(timezone.utc)
+    progress = max(part.progress, challenge.goal)
+    # Atomic claim: only the request that flips completed False→True mints the certificate and voucher.
+    claimed = await db.participations.find_one_and_update(
+        {"id": part.id, "completed": False},
+        {"$set": {"completed": True, "completed_at": now, "progress": progress}}, projection={"_id": 0})
+    if not claimed:
+        fresh = await db.participations.find_one({"id": part.id}, {"_id": 0})
+        return await complete_participation(member, challenge, Participation(**fresh)) if fresh and fresh.get("completed") \
+            else CompletionResult(participation=part)
     seq = await db.counters.find_one_and_update({"_id": "certificate"}, {"$inc": {"n": 1}}, upsert=True,
                                                 return_document=ReturnDocument.AFTER)
     cert = Certificate(
@@ -27,10 +36,8 @@ async def complete_participation(member: dict, challenge: Challenge, part: Parti
         unit=challenge.unit, location=challenge.location,
     )
     await db.certificates.insert_one(cert.model_dump())
-    part.completed, part.completed_at, part.certificate_id = True, now, cert.id
-    part.progress = max(part.progress, challenge.goal)
-    await db.participations.update_one({"id": part.id}, {"$set": {
-        "completed": True, "completed_at": now, "certificate_id": cert.id, "progress": part.progress}})
+    part.completed, part.completed_at, part.certificate_id, part.progress = True, now, cert.id, progress
+    await db.participations.update_one({"id": part.id}, {"$set": {"certificate_id": cert.id}})
 
     voucher = None
     if challenge.voucher_partner:

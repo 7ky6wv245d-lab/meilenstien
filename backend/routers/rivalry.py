@@ -31,7 +31,20 @@ def _champion(month: str, r: RivalryRow) -> Champion:
 _cache: dict = {"at": 0.0, "data": None}
 
 
+_scan: dict = {"at": 0.0, "data": None}
+
+
 async def _compute() -> tuple[datetime, dict[str, dict[str, RivalryRow]], dict[tuple[str, str], set]]:
+    """Scores per month × district; cached 60 s (now is refreshed so month boundaries stay correct)."""
+    if _scan["data"] is not None and time.monotonic() - _scan["at"] < 60:
+        _, months, people = _scan["data"]
+        return datetime.now(TZ), months, people
+    data = await _scan_months()
+    _scan.update(at=time.monotonic(), data=data)
+    return data
+
+
+async def _scan_months() -> tuple[datetime, dict[str, dict[str, RivalryRow]], dict[tuple[str, str], set]]:
     now = datetime.now(TZ)
     since = (now.replace(day=1) - timedelta(days=370)).astimezone(timezone.utc)
     chs = {c["id"]: c for c in await db.challenges.find({"district": {"$in": districts()}},
@@ -61,9 +74,12 @@ async def reigning_crew() -> tuple[str | None, set]:
     if _cache["data"] is not None and time.monotonic() - _cache["at"] < 60:
         return _cache["data"]
     now, months, people = await _compute()
-    prev = (now.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
-    w = _winner(months.get(prev, {}))
-    data = (w.district, set(people[(prev, w.district)])) if w else (None, set())
+    # Same rule as /rivalry "reigning": the most recent finished month that has a winner.
+    data: tuple[str | None, set] = (None, set())
+    for m in sorted((m for m in months if m < now.strftime("%Y-%m")), reverse=True):
+        if w := _winner(months[m]):
+            data = (w.district, set(people[(m, w.district)]))
+            break
     _cache.update(at=time.monotonic(), data=data)
     return data
 
