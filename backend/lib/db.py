@@ -18,7 +18,20 @@ logger = logging.getLogger(__name__)
 
 # One entry per collection: every field a route filters, sorts, or dedupes on. Applied by ensure_indexes() at startup.
 INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [IndexModel([("timestamp", DESCENDING)], name="timestamp_desc")],
+    "users": [IndexModel([("user_id", ASCENDING)], name="user_id", unique=True),
+              IndexModel([("game_name", ASCENDING)], name="game_name")],
+    "challenges": [IndexModel([("id", ASCENDING)], name="id", unique=True),
+                   IndexModel([("status", ASCENDING), ("start_date", ASCENDING)], name="status_start")],
+    "participations": [IndexModel([("challenge_id", ASCENDING), ("user_id", ASCENDING)], name="ch_user", unique=True),
+                       IndexModel([("user_id", ASCENDING), ("joined_at", DESCENDING)], name="user_joined")],
+    "certificates": [IndexModel([("id", ASCENDING)], name="id", unique=True),
+                     IndexModel([("user_id", ASCENDING), ("issued_at", DESCENDING)], name="user_issued")],
+    "vouchers": [IndexModel([("code", ASCENDING)], name="code", unique=True),
+                 IndexModel([("partner", ASCENDING), ("assigned_to", ASCENDING)], name="partner_assigned")],
+    "posts": [IndexModel([("id", ASCENDING)], name="id", unique=True),
+              IndexModel([("hidden", ASCENDING), ("created_at", DESCENDING)], name="hidden_created")],
+    "promos": [IndexModel([("hidden", ASCENDING), ("created_at", DESCENDING)], name="hidden_created")],
+    "files": [IndexModel([("storage_path", ASCENDING)], name="storage_path")],
 }
 
 

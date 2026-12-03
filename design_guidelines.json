@@ -1,0 +1,200 @@
+{
+  "name": "Meilenstein",
+  "description": "Berlin-based community platform for athletic sustainability, clean-ups, artistic medals, and certified milestones; runners, walkers and changemakers on desktop and mobile web.",
+  "build_now": "Deliver the bilingual manifesto landing with instant challenge explorer, interactive step logger with progress ring, digital artwork certificate preview, and community milestone cheer feed with artistic character persona.",
+  "tokens": {
+    "colors": {
+      "primary": "#2d6a4f",
+      "on-primary": "#ffffff",
+      "primary-container": "#1b4332",
+      "on-primary-container": "#d8f3dc",
+      "background": "#0e1111",
+      "surface": "#161b18",
+      "surface-container": "#1f2622",
+      "on-surface": "#f3f4f1",
+      "on-surface-variant": "#a3b18a",
+      "outline": "#3e4c43",
+      "outline-variant": "#28332c",
+      "error": "#e76f51",
+      "on-error": "#ffffff",
+      "error-container": "#2b140e",
+      "on-error-container": "#f8c5b9",
+      "success-container": "#163829",
+      "on-success-container": "#b7e4c7",
+      "warning-container": "#3d2b0f",
+      "on-warning-container": "#fcd34d",
+      "info-container": "#102a3a",
+      "on-info-container": "#93c5fd",
+      "chart-1": "#52b788",
+      "chart-2": "#d4a373",
+      "chart-3": "#e76f51",
+      "chart-4": "#588157"
+    },
+    "typography": {
+      "headline-lg": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "26px",
+        "fontWeight": 600,
+        "lineHeight": 1.25
+      },
+      "headline-md": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "19px",
+        "fontWeight": 600,
+        "lineHeight": 1.35
+      },
+      "body-md": {
+        "fontFamily": "Instrument Sans",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": 1.5
+      },
+      "label-lg": {
+        "fontFamily": "Instrument Sans",
+        "fontSize": "14px",
+        "fontWeight": 500,
+        "lineHeight": 1.4
+      },
+      "label-md": {
+        "fontFamily": "Instrument Sans",
+        "fontSize": "12px",
+        "fontWeight": 500,
+        "lineHeight": 1.4
+      },
+      "number-lg": {
+        "fontFamily": "Instrument Sans",
+        "fontSize": "28px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "fontFeature": "tnum"
+      },
+      "body-lg": {
+        "fontFamily": "Instrument Sans",
+        "fontSize": "16px",
+        "fontWeight": 400,
+        "lineHeight": 1.6
+      },
+      "display-lg": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "40px",
+        "fontWeight": 600,
+        "lineHeight": 1.15
+      }
+    },
+    "rounded": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px",
+      "full": "9999px"
+    },
+    "spacing": {
+      "base": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "control": "36px",
+      "row": "44px",
+      "content-max": "1280px"
+    },
+    "components": {
+      "button-primary": {
+        "backgroundColor": "{colors.primary}",
+        "textColor": "{colors.on-primary}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "button-secondary": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "input": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "nav-item-active": {
+        "backgroundColor": "{colors.primary-container}",
+        "textColor": "{colors.on-primary-container}",
+        "rounded": "{rounded.md}"
+      },
+      "table-header": {
+        "backgroundColor": "{colors.surface-container}",
+        "textColor": "{colors.on-surface-variant}",
+        "height": "40px"
+      },
+      "table-row": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "height": "{spacing.row}"
+      },
+      "badge-status": {
+        "backgroundColor": "{colors.success-container}",
+        "textColor": "{colors.on-success-container}",
+        "rounded": "{rounded.full}"
+      }
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: Community & Sustainability; sub-category: Berlin movement, plogging, running and eco-action guild.",
+      "Users and usage: Berlin-first athletic and eco-minded members (18–45) logging runs/steps, joining clean-ups, cheering community progress; admins curating official challenges and minting vouchers; desktop & mobile responsive.",
+      "What suits it: Dark earthy palette (deep forest green #2d6a4f, warm basalt #0e1111, stone surfaces #161b18, copper/amber accents #d4a373); bilingual DE default with instant EN toggle; artistic pseudonyms ('Alchemist of Tiergarten', 'Courier von Spree') and illustrated avatars.",
+      "Concept: 'Das Berliner Kunst-Manifest' — athletic stamina meets tactile art atelier and environmental stewardship.",
+      "Brand moment: Editorial manifesto with high-contrast serif headlines, vintage brass seal watermark, and artistic certificate canvas generator.",
+      "User choices: Dark earthy palette (forest, stone, warm metal), editorial serif display (Playfair Display) + clean sans body (Instrument Sans), bilingual DE/EN, drag-to-join interactions, progress rings, artistic character names/avatars.",
+      "This design is deliberate: its fonts, colours, flat surfaces, spacing and calm motion take precedence over generic visual defaults."
+    ],
+    "colors": [
+      "Brand hue: Pine and Spree forest green (#2d6a4f), balanced with deep volcanic slate (#0e1111) and muted moss grey (#161b18 / #1f2622). Copper gold (#d4a373) for milestone seals and badges.",
+      "The primary marks the main action, step goal fills, active nav tabs, and selected filter; status pills remain crisp against the dark slate surfaces.",
+      "Statuses: Offen/Open mapped to info-container (#102a3a / #93c5fd); Aktiv/In Progress mapped to warning-container (#3d2b0f / #fcd34d); Abgeschlossen/Completed mapped to success-container (#163829 / #b7e4c7); Abgelehnt/Archived mapped to error-container (#2b140e / #f8c5b9)."
+    ],
+    "typography": [
+      "Playfair Display at 600 for editorial headings and certificate titling; Instrument Sans from Google Fonts / @fontsource-variable/instrument-sans at 400, 500, and 600 for all UI data and body copy.",
+      "Labels 12px in on-surface-variant (#a3b18a). Amounts, kilometer targets, step counts, and voucher codes in tabular figures (tnum), upright and right-aligned in tables; codes left-aligned. Sentence case."
+    ],
+    "layout": [
+      "Navigation: Top editorial header with bilingual switcher (DE | EN), active challenge counter, 'Manifest' / 'Herausforderungen' / 'Gemeinschaft' / 'Zertifikate & Belohnungen' / 'Admin', and avatar profile chip.",
+      "Content up to 1280px with 24px gutters; page headers carry poetic subtitle and main action; 4px spacing grid, 44px table rows, 16px card padding.",
+      "Breakpoints: desktop from 1024px; tablet 768 to 1023px; phone below 768px with sticky bottom action, swipeable cards, and stacked table rows."
+    ],
+    "elevation_and_depth": [
+      "Flat dark surfaces: cards have 1px outline-variant border (#28332c) with subtle inner hairline; floating dialogs and certificate modals use one soft shadow (0 12px 32px rgba(0,0,0,0.6))."
+    ],
+    "shapes": [
+      "8px corners on buttons, inputs, and challenge cards; 12px on certificate previews and modal sheets; fully round (9999px) for kudos pills, step rings, and persona badges."
+    ],
+    "components": [
+      "States: hover tints stone surface (#1f2622), focus shows 2px emerald ring, disabled buttons dimmed to 40% opacity with lock indicator.",
+      "Step Progress Ring: SVG radial ring with glowing emerald stroke, numeric center counter (e.g. 8.420 / 10.000 Schritte), plus quick log buttons (+1.000, +2.500, manuell).",
+      "Drag-to-Join Slider: tactile slider button where dragging across unlocks instant RSVP and commits the runner to the cohort.",
+      "Digital Certificate Studio: generative canvas with Berlin map coordinates, custom classical engraving frame, artistic pseudonym, completion timestamp, and downloadable SVG/PNG export.",
+      "Community Wall Docket: masonry feed with clean-up photo uploads, distance badges, kudos button with micro-pulse animation, and poetical German/English captioning.",
+      "Voucher Vault: Seedshirt.de partner vouchers with one-click copy, single-use burn indicator, and phase-3 locked preview for brass medals."
+    ],
+    "dos_and_donts": [
+      "Do: use realistic Berlin locations (Tempelhofer Feld, Tiergarten, Treptower Park, Grunewald, Spreeufer); render monetary values in € and dates in DD.MM.YYYY; provide instant DE/EN translation toggling without page reload.",
+      "Don't: use bright fluorescent neon backgrounds, generic social media emojis, cluttered popups, or placeholder 'Lorem Ipsum' text; never expose raw MongoDB IDs or real user surnames in public feeds."
+    ]
+  },
+  "screens": [
+    "In build order; screen 1 is what the main user sees after signing in.",
+    "1. `/` Manifesto & Live Challenges Hub: Community member; answers 'What challenge is active today in Berlin and what is our collective impact?'; Parallax manifesto hero, Berlin impact metrics (kg waste collected, km run, trees funded), featured weekly challenge with drag-to-join, filterable challenge grid (Laufen, Clean-up, Schritte); main action 'Herausforderung beitreten / Join Challenge'.",
+    "2. `/challenges/:id` Challenge Room & Log: Active participant; answers 'How do I log my progress and view my cohort?'; Challenge timeline, route map overview, participant list with artistic game personas, interactive step/km logger with radial progress ring; main action 'Fortschritt eintragen / Log Progress'.",
+    "3. `/community` Gemeinschafts-Wand (Community Feed): Changemaker; answers 'What have fellow Berliners accomplished today?'; Milestone celebration feed, cleanup photo proof gallery, quick kudos cheer counter, community challenge proposal card (10-supporter waitlist progress bar); main action 'Meilenstein teilen / Share Milestone'.",
+    "4. `/rewards` Urkunden & Gutscheine (Certificates & Rewards): Finisher; answers 'Where is my earned digital art certificate and Seedshirt voucher?'; High-res generated certificate viewer with copper frame and download trigger, Seedshirt coupon wallet with reveal-code action, phased physical medal sneak-peek; main action 'Zertifikat herunterladen / Download Certificate'.",
+    "5. `/admin` Guild Meister Dashboard: Admin curator; answers 'Which member proposals need approval and how many vouchers are in circulation?'; Challenge creator form, community proposal voting queue with 1-click approve, voucher code minter for Seedshirt, flagged post moderation queue; main action 'Neue Herausforderung anlegen / Create Challenge'."
+  ],
+  "first_run": [
+    "Demo data: 5 Berlin challenges (Tempelhof Sunset 10k, Spreeufer Clean-up Sprint, 100.000 Schritte Herbst-Challenge, Tiergarten Plogging Morning, Mauerweg Ultra Clean-up), 6 community wall posts with cleanup photos and kudos, 3 voucher codes (SEEDSHIRT-BERLIN-20, MEILENSTEIN-BIO-15), 8 artistic personas ('Der Spree-Wanderer', 'Hüterin des Tiergartens', 'Falke vom Kreuzberg', 'Tempelhof Läufer').",
+    "The sign-in page shows the brand moment and the form, without sample credentials."
+  ],
+  "customer_pages": [
+    "Public Manifesto and Open Challenges: Visitors view the core philosophy ('Bewegung & Fürsorge als Kunstform'), real-time Berlin environmental stats, open events, and can immediately trigger sign-in with email or Google to register.",
+    "Trust from checkable facts: Berlin partner workshop address at Oranienstraße 185, Kreuzberg; verified Seedshirt.de eco-print partnership details; contact: hallo@meilenstein-berlin.de."
+  ]
+}
