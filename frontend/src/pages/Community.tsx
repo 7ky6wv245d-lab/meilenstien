@@ -14,6 +14,7 @@ import PostCard from "@/components/PostCard";
 import ActivityTicker from "@/components/ActivityTicker";
 import { cn } from "@/lib/utils";
 import { title } from "@/lib/format";
+import PageHero from "@/components/PageHero";
 
 const KINDS: PostKind[] = ["thought", "progress", "idea", "photo"];
 
@@ -114,11 +115,13 @@ export default function Community() {
   const list = posts.isError ? [] : (posts.data ?? []);
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 pt-14 md:px-8">
+    <>
+    <PageHero sun="20%">
       <h1 className="font-serif text-4xl font-semibold md:text-5xl" data-testid="community-title">{t("community.title")}</h1>
       <p className="mt-3 max-w-lg text-muted-foreground">{t("community.subtitle")}</p>
-
-      <div className="-mx-5 mt-8 md:-mx-8"><ActivityTicker /></div>
+    </PageHero>
+    <ActivityTicker />
+    <div className="mx-auto max-w-[1280px] px-5 md:px-8">
       <div className="mt-10 grid gap-10 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <Show when="signed-in">
@@ -156,5 +159,6 @@ export default function Community() {
         </aside>
       </div>
     </div>
+    </>
   );
 }

@@ -11,6 +11,7 @@ import type { Post } from "@/lib/types";
 import { timeAgo } from "@/lib/format";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import Crest from "@/components/Crest";
 
 export default function PostCard({ post, compact }: { post: Post; compact?: boolean }) {
   const { t } = useTranslation();
@@ -54,7 +55,10 @@ export default function PostCard({ post, compact }: { post: Post; compact?: bool
       )}
       <div className="space-y-3 p-4">
         <div className="flex items-center gap-2.5">
-          <img src={post.avatar} alt="" className="size-9 rounded-full object-cover ring-1 ring-copper/40" />
+          <span className="relative shrink-0">
+            <img src={post.avatar} alt="" className="size-9 rounded-full object-cover ring-1 ring-copper/40" />
+            {post.champion && <span className="crest-glow absolute -left-1.5 -top-2" data-testid={`post-crest-${post.id}`}><Crest size={16} /></span>}
+          </span>
           <div className="min-w-0 flex-1">
             <p className="truncate font-serif text-sm font-semibold italic" data-testid="post-author">
               {post.game_name}

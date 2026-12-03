@@ -2,6 +2,7 @@
 Clean-ups count most. The last finished month's winner wears the crest; past winners form the hall of champions."""
 
 import calendar
+import time
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -27,13 +28,12 @@ def _champion(month: str, r: RivalryRow) -> Champion:
     return Champion(month=month, district=r.district, points=r.points, cleanups=r.cleanups, lat=lat, lng=lng)
 
 
-@router.get("/rivalry", response_model=Rivalry)
-async def rivalry():
-    now = datetime.now(TZ)
-    month = now.strftime("%Y-%m")
-    last_day = calendar.monthrange(now.year, now.month)[1]
-    since = (now.replace(day=1) - timedelta(days=370)).astimezone(timezone.utc)
+_cache: dict = {"at": 0.0, "data": None}
 
+
+async def _compute() -> tuple[datetime, dict[str, dict[str, RivalryRow]], dict[tuple[str, str], set]]:
+    now = datetime.now(TZ)
+    since = (now.replace(day=1) - timedelta(days=370)).astimezone(timezone.utc)
     chs = {c["id"]: c for c in await db.challenges.find({"district": {"$in": districts()}},
                                                         {"_id": 0, "id": 1, "district": 1, "type": 1}).to_list(2000)}
     months: dict[str, dict[str, RivalryRow]] = defaultdict(dict)
@@ -52,7 +52,27 @@ async def rivalry():
         people[(key, c["district"])].add(p["user_id"])
     for (key, d), users in people.items():
         months[key][d].members = len(users)
+    return now, months, people
 
+
+async def reigning_crew() -> tuple[str | None, set]:
+    """The reigning district and the members who helped it win — they wear the crest this month.
+    Cached for 60 s because portraits across the app ask for it."""
+    if _cache["data"] is not None and time.monotonic() - _cache["at"] < 60:
+        return _cache["data"]
+    now, months, people = await _compute()
+    prev = (now.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+    w = _winner(months.get(prev, {}))
+    data = (w.district, set(people[(prev, w.district)])) if w else (None, set())
+    _cache.update(at=time.monotonic(), data=data)
+    return data
+
+
+@router.get("/rivalry", response_model=Rivalry)
+async def rivalry():
+    now, months, _ = await _compute()
+    month = now.strftime("%Y-%m")
+    last_day = calendar.monthrange(now.year, now.month)[1]
     current = {d: months[month].get(d, RivalryRow(district=d)) for d in districts()}
     standings = sorted(current.values(), key=lambda r: (-r.points, -r.cleanups, -r.members, r.district))
     champions = [_champion(m, w) for m in sorted((m for m in months if m < month), reverse=True)[:12]

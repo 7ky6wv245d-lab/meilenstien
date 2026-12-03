@@ -113,6 +113,8 @@ const en: Dict = {
     members: "{{n}} members", leader: "Leading",
   },
   card: { button: "Story card", title: "Your story card", text: "Download the card and share it in your Instagram story.", download: "Download image", making: "Painting …", level: "LEVEL {{n}}", footer: "Movement & Care · Berlin", badges: "{{n}} badges", districts: "{{n}} districts", xp: "{{n}} XP" },
+  champion: { badge: "Champion crest", wears: "Champion of {{d}}", text: "You helped {{d}} win last month — your portrait wears the crest until the month ends.", hook: "Help your district win this month — everyone who contributes wears the champion crest next month." },
+  cardStyle: { label: "Style", dawn: "Dawn", forest: "Forest", spree: "Spree evening" },
   install: { button: "Install app", title: "Meilenstein on your phone", text: "Install Meilenstein on your home screen — full screen, quick start, like a real app.", ios: "On iPhone: tap the Share icon → “Add to Home Screen”.", later: "Later", done: "Installed" },
 };
 export default en;

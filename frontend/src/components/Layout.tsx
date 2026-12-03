@@ -46,7 +46,7 @@ function PersonaMenu() {
         className="flex items-center gap-2 rounded-full border border-border bg-surface py-1 pl-1 pr-3 transition-colors duration-200 hover:border-copper/60"
       >
         {me ? (
-          <LevelAvatar src={me.avatar} level={me.character.level} size={28} testId="header-level-avatar" />
+          <LevelAvatar src={me.avatar} level={me.character.level} size={28} testId="header-level-avatar" champion={!!me.champion} />
         ) : (
           <span className="size-7 rounded-full bg-surface-2" />
         )}

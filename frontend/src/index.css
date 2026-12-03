@@ -60,7 +60,51 @@
     --animate-marquee: marquee 60s linear infinite;
 }
 
-:root, .dark {
+:root, .dark, .zone-dusk {
+    --background: #16201b;
+    --foreground: #eef0e8;
+    --surface: #1d2923;
+    --surface-2: #26332c;
+    --card: #1d2923;
+    --card-foreground: #eef0e8;
+    --popover: #1d2923;
+    --popover-foreground: #eef0e8;
+    --primary: #2d6a4f;
+    --primary-foreground: #ffffff;
+    --secondary: #26332c;
+    --secondary-foreground: #eef0e8;
+    --muted: #26332c;
+    --muted-foreground: #a9b59b;
+    --accent: #1f3d2f;
+    --accent-foreground: #d8f3dc;
+    --destructive: #e76f51;
+    --border: #2f3d35;
+    --input: #3e4f44;
+    --ring: #52b788;
+    --copper: #d9a066;
+    --moss: #a3b18a;
+    --forest: #1b4332;
+    --chart-1: #52b788;
+    --chart-2: #d4a373;
+    --chart-3: #e76f51;
+    --chart-4: #588157;
+    --chart-5: #3e4c43;
+    --radius: 0.5rem;
+    --sidebar: #1d2923;
+    --sidebar-foreground: #eef0e8;
+    --sidebar-primary: #2d6a4f;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #26332c;
+    --sidebar-accent-foreground: #eef0e8;
+    --sidebar-border: #2f3d35;
+    --sidebar-ring: #52b788;
+    --type-run: #93c5fd;
+    --type-cleanup: #b7e4c7;
+    --blend-glow: rgba(217,160,102,0.6);
+}
+.zone-dusk { background-color: var(--background); color: var(--foreground); }
+
+.zone-dawn {
     --background: #f3efe6;
     --foreground: #1f2b25;
     --surface: #fbf8f2;
@@ -89,7 +133,6 @@
     --chart-3: #e76f51;
     --chart-4: #588157;
     --chart-5: #a99f8a;
-    --radius: 0.5rem;
     --sidebar: #fbf8f2;
     --sidebar-foreground: #1f2b25;
     --sidebar-primary: #2d6a4f;
@@ -98,6 +141,11 @@
     --sidebar-accent-foreground: #1f2b25;
     --sidebar-border: #ddd5c5;
     --sidebar-ring: #52b788;
+    --type-run: #3d6f8f;
+    --type-cleanup: #2d6a4f;
+    --blend-glow: rgba(181,121,74,0.55);
+    background-color: var(--background);
+    color: var(--foreground);
 }
 
 @keyframes pulse-ring {
@@ -164,7 +212,8 @@
   .district-lit, .pin-pulse, .animate-marquee { animation: none; }
 }
 /* OSM tiles re-toned to the dark earthy palette */
-.leaflet-tile-pane { filter: grayscale(0.7) sepia(0.18) brightness(1.04) contrast(0.92); opacity: 0.7; }
+.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(0.7) brightness(0.8) contrast(0.9); opacity: 0.6; }
+.zone-dawn .leaflet-tile-pane { filter: grayscale(0.7) sepia(0.18) brightness(1.04) contrast(0.92); opacity: 0.7; }
 
 /* District rivalry crest */
 .crest-marker { background: none; border: 0; }
@@ -177,3 +226,30 @@
   50% { filter: drop-shadow(0 0 18px rgba(241,213,138,0.95)); }
 }
 @media (prefers-reduced-motion: reduce) { .crest-bob, .district-crowned { animation: none; } }
+
+/* Dawn ↔ dusk blends: where the bright and the dark meet, a glowing horizon */
+.blend-to-dusk, .blend-to-dawn { position: relative; overflow: hidden; }
+.blend-to-dusk { background: linear-gradient(to bottom, #f3efe6 0%, #d9d4c3 28%, #6f6a55 55%, #2a332b 78%, #16201b 100%); }
+.blend-to-dawn { background: linear-gradient(to bottom, #16201b 0%, #2a332b 22%, #6f6a55 45%, #d9d4c3 72%, #f3efe6 100%); }
+.blend-horizon {
+  position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(241,213,138,0.9) 30%, rgba(255,240,200,1) 50%, rgba(241,213,138,0.9) 70%, transparent);
+  box-shadow: 0 0 24px 6px rgba(241,213,138,0.45);
+}
+.blend-sun {
+  position: absolute; top: 50%; height: 100%; aspect-ratio: 1 / 1; border-radius: 9999px; transform: translate(-50%, -50%);
+  background: radial-gradient(circle closest-side, rgba(255,226,170,0.8) 0%, rgba(241,180,110,0.3) 45%, transparent 100%);
+  animation: sunbreath 7s ease-in-out infinite;
+}
+.firefly {
+  position: absolute; width: 4px; height: 4px; border-radius: 9999px; background: #ffe7a8;
+  box-shadow: 0 0 10px 3px rgba(255,220,150,0.7); animation: firefly 9s ease-in-out infinite;
+}
+@keyframes sunbreath { 0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } }
+@keyframes firefly {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translate(30px, -26px); opacity: 0.8; }
+  80% { opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) { .blend-sun, .firefly { animation: none; } }

@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import CertificateArt from "@/components/CertificateArt";
 import CharacterSheet from "@/components/CharacterSheet";
 import StepImport from "@/components/StepImport";
+import Blend from "@/components/Blend";
 
 function copy(text: string, msg: string) {
   void navigator.clipboard?.writeText(text).then(() => toast.success(msg)).catch(() => undefined);
@@ -96,8 +97,13 @@ export default function Atelier() {
   const active = (parts.data ?? []).filter((p) => !p.completed && byId.has(p.challenge_id));
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 pt-14 md:px-8">
-      {me && <CharacterSheet me={me} />}
+    <div className="relative">
+    <div className="absolute inset-x-0 top-0 -z-0 h-[340px] overflow-hidden" aria-hidden>
+      <div className="zone-dawn h-1/2" />
+      <Blend to="dusk" sun="50%" className="h-1/2 md:h-1/2" />
+    </div>
+    <div className="relative mx-auto max-w-[1280px] px-5 pt-14 md:px-8">
+      {me && <div className="zone-dusk rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.35)]"><CharacterSheet me={me} /></div>}
 
       {/* Active chapters */}
       <section className="mt-14" data-testid="atelier-chapters">
@@ -192,6 +198,7 @@ export default function Atelier() {
           ))}
         </ul>
       </section>
+    </div>
     </div>
   );
 }

@@ -13,12 +13,14 @@ from lib.members import current_member, optional_member
 from lib.storage import APP_NAME, get_object, put_object
 from models.core import Comment, CommentIn, Post
 
+from routers.rivalry import reigning_crew  # noqa: E402
+
 router = APIRouter()
 KINDS = {"thought", "progress", "idea", "milestone", "photo"}
 MAX_BYTES = 8 * 1024 * 1024
 
 
-def to_post(d: dict, viewer: Optional[dict]) -> Post:
+def to_post(d: dict, viewer: Optional[dict], crew: frozenset | set = frozenset()) -> Post:
     uid = viewer["user_id"] if viewer else None
     image = d.get("image_url") or (f"/api/files/{d['image_path']}" if d.get("image_path") else None)
     return Post(
@@ -28,13 +30,15 @@ def to_post(d: dict, viewer: Optional[dict]) -> Post:
         kudoed=bool(uid and uid in d.get("kudos", [])), mine=bool(uid and uid == d["user_id"]),
         flag_count=len(d.get("flags", [])), hidden=d.get("hidden", False),
         comments=[Comment(**c) for c in d.get("comments", [])], created_at=d["created_at"],
+        champion=d["user_id"] in crew,
     )
 
 
 @router.get("/posts", response_model=list[Post])
 async def list_posts(limit: int = 30, viewer: Optional[dict] = Depends(optional_member)):
     docs = await db.posts.find({"hidden": False}, {"_id": 0}).sort("created_at", -1).to_list(min(limit, 100))
-    return [to_post(d, viewer) for d in docs]
+    _, crew = await reigning_crew()
+    return [to_post(d, viewer, crew) for d in docs]
 
 
 @router.post("/posts", response_model=Post)

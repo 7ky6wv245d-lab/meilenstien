@@ -7,6 +7,7 @@ from fastapi import APIRouter
 from lib.db import db
 from lib.geo import districts, geojson
 from lib.progression import levels_for
+from routers.rivalry import reigning_crew
 from models.core import ActivityItem, DistrictImpact, Impact, MapPin
 
 router = APIRouter()
@@ -59,6 +60,7 @@ async def activity(limit: int = 20):
         {"id": {"$in": list({e[1]["challenge_id"] for e in events})}, "status": {"$in": ["open", "proposed", "archived"]}},
         {"_id": 0}).to_list(200)}
     levels = await levels_for(uids) if uids else {}
+    _, crew = await reigning_crew()
     out: list[ActivityItem] = []
     by_kind: dict = defaultdict(int)
     for kind, p, at in events:
@@ -67,7 +69,7 @@ async def activity(limit: int = 20):
             continue
         by_kind[kind] += 1
         out.append(ActivityItem(kind=kind, game_name=u["game_name"], avatar=u.get("avatar", ""),
-                                level=levels.get(p["user_id"], 1), challenge_id=c["id"], challenge_title_de=c["title_de"],
+                                level=levels.get(p["user_id"], 1), champion=p["user_id"] in crew, challenge_id=c["id"], challenge_title_de=c["title_de"],
                                 challenge_title_en=c["title_en"], challenge_type=c["type"], district=c.get("district"),
                                 at=at))
     return out

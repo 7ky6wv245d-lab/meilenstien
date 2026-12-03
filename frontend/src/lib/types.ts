@@ -13,6 +13,7 @@ export interface Me {
   joined_count: number;
   completed_count: number;
   character: Character;
+  champion: string | null;
 }
 
 export interface Attributes {
@@ -106,6 +107,7 @@ export interface Participant {
   progress: number;
   completed: boolean;
   level: number;
+  champion: boolean;
 }
 
 export interface ChallengeDetail {
@@ -195,6 +197,7 @@ export interface Post {
   flag_count: number;
   hidden: boolean;
   comments: Comment[];
+  champion: boolean;
   created_at: string;
 }
 
@@ -269,6 +272,7 @@ export interface ActivityItem {
   game_name: string;
   avatar: string;
   level: number;
+  champion: boolean;
   challenge_id: string;
   challenge_title_de: string;
   challenge_title_en: string;

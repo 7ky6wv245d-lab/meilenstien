@@ -17,6 +17,7 @@ import ChallengeCard from "@/components/ChallengeCard";
 import ProposalCard from "@/components/ProposalCard";
 import PinPicker from "@/components/PinPicker";
 import { cn } from "@/lib/utils";
+import PageHero from "@/components/PageHero";
 
 const TYPES = ["all", "run", "cleanup", "steps"] as const;
 
@@ -123,7 +124,8 @@ export default function Challenges() {
   const props = proposals.isError ? [] : (proposals.data ?? []);
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 pt-14 md:px-8">
+    <>
+    <PageHero>
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <h1 className="font-serif text-4xl font-semibold md:text-5xl" data-testid="challenges-title">
@@ -140,8 +142,9 @@ export default function Challenges() {
           <Plus className="size-4" /> {t("challenges.propose")}
         </Button>
       </div>
-
-      <Tabs defaultValue="official" className="mt-10">
+    </PageHero>
+    <div className="mx-auto max-w-[1280px] px-5 md:px-8">
+      <Tabs defaultValue="official" className="mt-2">
         <TabsList variant="line">
           <TabsTrigger value="official" data-testid="tab-official">{t("challenges.tabOfficial")}</TabsTrigger>
           <TabsTrigger value="proposals" data-testid="tab-proposals">
@@ -183,5 +186,6 @@ export default function Challenges() {
       </Tabs>
       <ProposeDialog open={proposeOpen} onOpenChange={setProposeOpen} />
     </div>
+    </>
   );
 }

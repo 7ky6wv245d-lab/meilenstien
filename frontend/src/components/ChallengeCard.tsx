@@ -7,8 +7,8 @@ import { fmtDate, fmtNum, title, unitLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const TYPE_TINT: Record<string, string> = {
-  run: "text-[#3d6f8f]",
-  cleanup: "text-[#2d6a4f]",
+  run: "text-[var(--type-run)]",
+  cleanup: "text-[var(--type-cleanup)]",
   steps: "text-copper",
 };
 

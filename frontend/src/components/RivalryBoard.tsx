@@ -69,6 +69,7 @@ export default function RivalryBoard({ compact, className }: { compact?: boolean
       </ol>
       {r.standings[0]?.points === 0 && <p className="mt-3 text-xs text-muted-foreground">{t("rivalry.empty")}</p>}
       <p className="mt-4 text-[11px] text-muted-foreground">{t("rivalry.rules")}</p>
+      <p className="mt-1 text-[11px] text-copper">{t("champion.hook")}</p>
 
       {!compact && (
         <div className="mt-6 border-t border-border pt-5" data-testid="rivalry-hall">

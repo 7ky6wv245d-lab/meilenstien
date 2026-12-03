@@ -5,6 +5,7 @@ import type { Me } from "@/lib/types";
 import { fmtNum } from "@/lib/format";
 import LevelAvatar from "@/components/LevelAvatar";
 import LevelCardButton from "@/components/LevelCardButton";
+import Crest from "@/components/Crest";
 
 export const BADGES = [
   { id: "first_chapter", icon: Award },
@@ -32,7 +33,7 @@ export default function CharacterSheet({ me }: { me: Me }) {
       <div className="relative grid gap-8 p-6 md:grid-cols-[auto_1fr] md:p-8">
         <div className="flex flex-col items-center gap-3">
           <motion.div initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 160, damping: 16 }}>
-            <LevelAvatar src={me.avatar} level={c.level} size={132} testId="character-avatar" />
+            <LevelAvatar src={me.avatar} level={c.level} size={132} testId="character-avatar" champion={!!me.champion} />
           </motion.div>
           <span className="rounded-full border border-copper/50 px-3 py-1 text-xs uppercase tracking-[0.2em] text-copper" data-testid="character-rank">
             {t(`levels.${c.level}`)}
@@ -70,6 +71,13 @@ export default function CharacterSheet({ me }: { me: Me }) {
             ))}
           </div>
           <p className="mt-4 text-xs text-muted-foreground">{t("character.howXp")}</p>
+          <div className={`mt-4 flex items-center gap-3 rounded-lg border p-3 ${me.champion ? "border-[#c9963f]/50 bg-[#f1d58a]/10" : "border-dashed border-border"}`} data-testid="character-champion">
+            <span className={me.champion ? "crest-glow" : "opacity-40 grayscale"}><Crest size={30} /></span>
+            <div className="text-xs">
+              <p className="font-serif text-sm">{me.champion ? t("champion.wears", { d: me.champion }) : t("champion.badge")}</p>
+              <p className="text-muted-foreground">{me.champion ? t("champion.text", { d: me.champion }) : t("champion.hook")}</p>
+            </div>
+          </div>
         </div>
       </div>
 

@@ -111,6 +111,8 @@ const de = {
     members: "{{n}} Mitglieder", leader: "Führt",
   },
   card: { button: "Story-Karte", title: "Deine Story-Karte", text: "Lade die Karte herunter und teile sie in deiner Instagram-Story.", download: "Bild herunterladen", making: "Wird gemalt …", level: "STUFE {{n}}", footer: "Bewegung & Fürsorge · Berlin", badges: "{{n}} Abzeichen", districts: "{{n}} Bezirke", xp: "{{n}} EP" },
+  champion: { badge: "Champion-Wappen", wears: "Champion von {{d}}", text: "Du hast {{d}} letzten Monat zum Sieg verholfen — dein Porträt trägt das Wappen bis Monatsende.", hook: "Hilf deinem Bezirk diesen Monat zu gewinnen — alle Mitwirkenden tragen nächsten Monat das Champion-Wappen." },
+  cardStyle: { label: "Stil", dawn: "Morgenröte", forest: "Wald", spree: "Spree-Abend" },
   install: { button: "App installieren", title: "Meilenstein auf dem Handy", text: "Installiere Meilenstein auf deinem Startbildschirm — Vollbild, schneller Start, wie eine echte App.", ios: "Auf dem iPhone: Teilen-Symbol tippen → „Zum Home-Bildschirm“.", later: "Später", done: "Installiert" },
 };
 export default de;

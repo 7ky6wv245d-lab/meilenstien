@@ -50,6 +50,7 @@ class Me(BaseModel):
     joined_count: int = 0
     completed_count: int = 0
     character: Character = Character()
+    champion: Optional[str] = None  # district whose crest this member wears this month
 
 
 class MeUpdate(BaseModel):
@@ -130,6 +131,7 @@ class Participant(BaseModel):
     progress: float
     completed: bool
     level: int = 1
+    champion: bool = False
 
 
 class ChallengeDetail(BaseModel):
@@ -207,6 +209,7 @@ class ActivityItem(BaseModel):
     game_name: str
     avatar: str
     level: int = 1
+    champion: bool = False
     challenge_id: str
     challenge_title_de: str
     challenge_title_en: str
@@ -314,6 +317,7 @@ class Post(BaseModel):
     flag_count: int = 0
     hidden: bool = False
     comments: list[Comment] = []
+    champion: bool = False
     created_at: datetime
 
 

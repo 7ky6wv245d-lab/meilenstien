@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import PinPicker from "@/components/PinPicker";
+import PageHero from "@/components/PageHero";
 
 const EMPTY: ChallengeIn = {
   type: "run", title_de: "", title_en: "", description_de: "", description_en: "", location: "Berlin",
@@ -207,9 +208,12 @@ export default function Admin() {
   const o = overview.data;
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 pt-14 md:px-8">
+    <>
+    <PageHero>
       <h1 className="font-serif text-4xl font-semibold md:text-5xl" data-testid="admin-title">{t("admin.title")}</h1>
       <p className="mt-3 max-w-xl text-muted-foreground">{t("admin.subtitle")}</p>
+    </PageHero>
+    <div className="mx-auto max-w-[1280px] px-5 md:px-8">
       <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4" data-testid="admin-overview">
         {([["pending", o?.pending_proposals], ["available", o?.vouchers_available], ["flags", o?.flagged_posts], ["members", o?.members]] as const).map(([k, v]) => (
           <div key={k} className="bg-surface p-5" data-testid={`admin-stat-${k}`}>
@@ -251,5 +255,6 @@ export default function Admin() {
         <TabsContent value="members" className="mt-6"><Members /></TabsContent>
       </Tabs>
     </div>
+    </>
   );
 }

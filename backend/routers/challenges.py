@@ -9,6 +9,7 @@ from lib.dates import today_iso
 from lib.db import db
 from lib.geo import resolve
 from lib.progression import levels_for
+from routers.rivalry import reigning_crew
 from lib.members import current_member, optional_member
 from lib.rewards import complete_participation
 from models.core import (Challenge, ChallengeDetail, CompletionResult, Participant, Participation,
@@ -75,10 +76,11 @@ async def challenge_detail(challenge_id: str, member: Optional[dict] = Depends(o
         {"user_id": {"$in": [p["user_id"] for p in parts]}}, {"_id": 0, "user_id": 1, "game_name": 1, "avatar": 1}
     ).to_list(500)}
     levels = await levels_for([p["user_id"] for p in parts]) if parts else {}
+    _, crew = await reigning_crew()
     participants = [Participant(game_name=users.get(p["user_id"], {}).get("game_name", "—"),
                                 avatar=users.get(p["user_id"], {}).get("avatar", ""),
                                 progress=p.get("progress", 0), completed=p.get("completed", False),
-                                level=levels.get(p["user_id"], 1)) for p in parts]
+                                level=levels.get(p["user_id"], 1), champion=p["user_id"] in crew) for p in parts]
     me = next((Participation(**p) for p in parts if member and p["user_id"] == member["user_id"]), None)
     return ChallengeDetail(challenge=ch, participants=participants, me=me)
 

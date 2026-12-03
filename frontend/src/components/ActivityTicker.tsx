@@ -22,7 +22,7 @@ export default function ActivityTicker() {
       <div className="flex w-max animate-marquee gap-10 group-hover:[animation-play-state:paused]">
         {loop.map((a, i) => (
           <Link key={i} to={`/challenges/${a.challenge_id}`} className="flex shrink-0 items-center gap-2.5 text-sm transition-colors hover:text-copper" data-testid={i < items.length ? `ticker-item-${i}` : undefined}>
-            <LevelAvatar src={a.avatar} level={a.level} size={26} />
+            <LevelAvatar src={a.avatar} level={a.level} size={26} champion={a.champion} />
             <span className="font-serif italic">{a.game_name}</span>
             <span className="text-muted-foreground">
               {t(`ticker.${a.kind}`, { c: title({ title_de: a.challenge_title_de, title_en: a.challenge_title_en }) })}

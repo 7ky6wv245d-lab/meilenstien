@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import Crest from "@/components/Crest";
 
 // Character frames evolve with the level: bronze → copper → silver → gold → aurora.
 export function tier(level: number) {
@@ -18,9 +19,10 @@ interface Props {
   showChip?: boolean;
   className?: string;
   testId?: string;
+  champion?: boolean;
 }
 
-export default function LevelAvatar({ src, level, size = 36, showChip = true, className, testId }: Props) {
+export default function LevelAvatar({ src, level, size = 36, showChip = true, className, testId, champion }: Props) {
   const { t } = useTranslation();
   const tr = tier(level);
   const pad = Math.max(2, Math.round(size / 18));
@@ -33,6 +35,11 @@ export default function LevelAvatar({ src, level, size = 36, showChip = true, cl
         transition={tr.spin ? { duration: 8, repeat: Infinity, ease: "linear" } : undefined}
       />
       <img src={src} alt="" className="absolute rounded-full bg-background object-cover" style={{ inset: pad, width: size - pad * 2, height: size - pad * 2 }} />
+      {champion && (
+        <span className="crest-glow absolute -left-1 -top-1.5" title={t("champion.badge")} data-testid={testId ? `${testId}-crest` : undefined}>
+          <Crest size={Math.max(14, Math.round(size * 0.42))} />
+        </span>
+      )}
       {showChip && (
         <span
           title={t("character.level", { n: level })}

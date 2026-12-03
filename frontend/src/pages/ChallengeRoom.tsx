@@ -187,7 +187,7 @@ export default function ChallengeRoom() {
             <ul className="space-y-1">
               {participants.map((p, i) => (
                 <li key={i} className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-surface">
-                  <LevelAvatar src={p.avatar} level={p.level} size={36} />
+                  <LevelAvatar src={p.avatar} level={p.level} size={36} champion={p.champion} />
                   <span className="flex-1 truncate font-serif text-sm italic">{p.game_name}</span>
                   {p.completed ? (
                     <Award className="size-4 text-copper" />

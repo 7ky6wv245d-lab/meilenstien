@@ -152,7 +152,7 @@ HISTORY = [
 ]
 # Earlier months, so the rivalry has a reigning champion and a hall of champions: (…, days_ago)
 PAST = [
-    ("cleanup", "Herbstlaub Clean-up Neukölln", "Autumn Leaves Clean-up Neukölln", 1, (52.4810, 13.4350), 6, 10),
+    ("cleanup", "Herbstlaub Clean-up Neukölln", "Autumn Leaves Clean-up Neukölln", 1, (52.4810, 13.4350), 3, 10),
     ("steps", "Schlachtensee Schrittrunde", "Schlachtensee Step Round", 20000, (52.4400, 13.2150), 3, 12),
     ("run", "Pankower Parklauf", "Pankow Park Run", 6, (52.5700, 13.4100), 5, 40),
     ("cleanup", "Rummelsburger Bucht Clean-up", "Rummelsburg Bay Clean-up", 1, (52.4960, 13.4900), 3, 42),
