@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Compass, Flag, LogOut, Map, Shield, Sparkles, Users } from "lucide-react";
 import LevelAvatar from "@/components/LevelAvatar";
 import { InstallBanner, InstallButton } from "@/components/InstallPrompt";
+import { PointerGlow, ScrollTrack } from "@/components/Interaction";
 import { useQueryClient } from "@tanstack/react-query";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { buttonVariants } from "@/components/ui/button";
@@ -185,6 +186,8 @@ export default function Layout() {
           </NavLink>
         ))}
       </nav>
+      <ScrollTrack />
+      <PointerGlow />
       <InstallBanner />
       <Toaster richColors />
     </div>

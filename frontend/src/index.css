@@ -212,7 +212,7 @@
   .district-lit, .pin-pulse, .animate-marquee { animation: none; }
 }
 /* OSM tiles re-toned to the dark earthy palette */
-.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(0.7) brightness(0.8) contrast(0.9); opacity: 0.6; }
+.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(0.85) brightness(0.55) contrast(1.1); opacity: 0.38; }
 .zone-dawn .leaflet-tile-pane { filter: grayscale(0.7) sepia(0.18) brightness(1.04) contrast(0.92); opacity: 0.7; }
 
 /* District rivalry crest */
@@ -229,15 +229,15 @@
 
 /* Dawn ↔ dusk blends: where the bright and the dark meet, a glowing horizon */
 .blend-to-dusk, .blend-to-dawn { position: relative; overflow: hidden; }
-.blend-to-dusk { background: linear-gradient(to bottom, #f3efe6 0%, #d9d4c3 28%, #6f6a55 55%, #2a332b 78%, #16201b 100%); }
-.blend-to-dawn { background: linear-gradient(to bottom, #16201b 0%, #2a332b 22%, #6f6a55 45%, #d9d4c3 72%, #f3efe6 100%); }
+.blend-to-dusk { background: linear-gradient(to bottom, #f3efe6 0%, #efe6d6 12%, #e6d3b8 26%, #d4b28c 38%, #a98a6c 50%, #6e6554 62%, #3f4539 74%, #253029 87%, #16201b 100%); }
+.blend-to-dawn { background: linear-gradient(to bottom, #16201b 0%, #253029 13%, #3f4539 26%, #6e6554 38%, #a98a6c 50%, #d4b28c 62%, #e6d3b8 74%, #efe6d6 88%, #f3efe6 100%); }
 .blend-horizon {
   position: absolute; left: 0; right: 0; top: 50%; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(241,213,138,0.9) 30%, rgba(255,240,200,1) 50%, rgba(241,213,138,0.9) 70%, transparent);
   box-shadow: 0 0 24px 6px rgba(241,213,138,0.45);
 }
 .blend-sun {
-  position: absolute; top: 50%; height: 100%; aspect-ratio: 1 / 1; border-radius: 9999px; transform: translate(-50%, -50%);
+  position: absolute; top: 50%; height: 90%; aspect-ratio: 1 / 1; border-radius: 9999px; transform: translate(-50%, -50%);
   background: radial-gradient(circle closest-side, rgba(255,226,170,0.8) 0%, rgba(241,180,110,0.3) 45%, transparent 100%);
   animation: sunbreath 7s ease-in-out infinite;
 }
@@ -253,3 +253,15 @@
   80% { opacity: 0.2; }
 }
 @media (prefers-reduced-motion: reduce) { .blend-sun, .firefly { animation: none; } }
+
+/* Pointer light: a soft brush of light that follows the cursor on dusk surfaces */
+.pointer-glow {
+  pointer-events: none; position: fixed; inset: 0; z-index: 30;
+  background: radial-gradient(420px circle at var(--px, -500px) var(--py, -500px), rgba(217,160,102,0.07), transparent 60%);
+  transition: opacity 400ms ease;
+}
+.tilt { transform-style: preserve-3d; transition: transform 300ms cubic-bezier(0.22,1,0.36,1); will-change: transform; }
+.tilt-shine { pointer-events: none; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity 300ms ease;
+  background: radial-gradient(300px circle at var(--tx, 50%) var(--ty, 50%), rgba(255,236,200,0.16), transparent 60%); }
+.tilt:hover .tilt-shine { opacity: 1; }
+@media (hover: none), (prefers-reduced-motion: reduce) { .pointer-glow { display: none; } .tilt { transform: none !important; } }

@@ -55,10 +55,10 @@ export default function PinPicker({ value, onChange, testPrefix }: { value: Plac
         {geo.data && (
           <MapContainer center={BERLIN} zoom={9} scrollWheelZoom={false} className="size-full bg-surface-2">
             <TileLayer url={TILE_URL} attribution={TILE_ATTR} />
-            <GeoJSON data={geo.data} style={(f) => ({ color: f?.properties.name === value.district ? "#b5794a" : "#a99f8a", weight: 1, fillOpacity: f?.properties.name === value.district ? 0.25 : 0.05, fillColor: "#d4a373" })} key={value.district ?? "none"} />
+            <GeoJSON data={geo.data} style={(f) => ({ color: f?.properties.name === value.district ? "#d9a066" : "#3e4f44", weight: 1, fillOpacity: f?.properties.name === value.district ? 0.25 : 0.05, fillColor: "#d4a373" })} key={value.district ?? "none"} />
             <ClickPin onPick={pick} />
             {value.lat !== null && value.lng !== null && (
-              <CircleMarker center={[value.lat, value.lng]} radius={8} pathOptions={{ color: "#fbf8f2", weight: 2, fillColor: "#b5794a", fillOpacity: 1 }} />
+              <CircleMarker center={[value.lat, value.lng]} radius={8} pathOptions={{ color: "#16201b", weight: 2, fillColor: "#d9a066", fillOpacity: 1 }} />
             )}
           </MapContainer>
         )}

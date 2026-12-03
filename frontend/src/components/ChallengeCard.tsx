@@ -5,6 +5,7 @@ import { CalendarDays, MapPin, Users } from "lucide-react";
 import type { Challenge } from "@/lib/types";
 import { fmtDate, fmtNum, title, unitLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Tilt } from "@/components/Interaction";
 
 const TYPE_TINT: Record<string, string> = {
   run: "text-[var(--type-run)]",
@@ -16,6 +17,7 @@ export default function ChallengeCard({ c, joined, className }: { c: Challenge; 
   const { t } = useTranslation();
   return (
     <motion.div whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 24 }} className={className}>
+      <Tilt className="h-full">
       <Link
         to={`/challenges/${c.id}`}
         data-testid={`challenge-card-${c.id}`}
@@ -60,6 +62,7 @@ export default function ChallengeCard({ c, joined, className }: { c: Challenge; 
           </div>
         </div>
       </Link>
+      </Tilt>
     </motion.div>
   );
 }

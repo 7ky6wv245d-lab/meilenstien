@@ -133,9 +133,11 @@ export default function Landing() {
 
       {/* Manifesto */}
       <section className="mx-auto mt-6 grid max-w-[1280px] gap-12 px-5 md:grid-cols-12 md:px-8" data-testid="manifesto-section">
-        <motion.h2 {...fade} className="font-serif text-4xl font-semibold md:col-span-4 md:text-5xl">
-          {t("landing.manifestoTitle")}
-        </motion.h2>
+        <motion.div {...fade} className="md:col-span-4">
+          <h2 className="font-serif text-4xl font-semibold md:text-5xl">{t("landing.manifestoTitle")}</h2>
+          <p className="mt-6 font-serif text-2xl italic leading-snug text-copper" data-testid="manifesto-canvas">{t("landing.canvasTitle")}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-foreground/70">{t("landing.canvasText")}</p>
+        </motion.div>
         <div className="space-y-12 md:col-span-7 md:col-start-6">
           {[1, 2, 3].map((n) => (
             <motion.div {...fade} key={n} className="grid grid-cols-[48px_1fr] gap-4">
@@ -178,10 +180,8 @@ export default function Landing() {
         </section>
       )}
 
-      <Blend to="dawn" sun="28%" className="mt-24" />
-      <div className="zone-dawn pb-6">
       {/* Impact map */}
-      <section className="mx-auto max-w-[1280px] px-5 pt-6 md:px-8" data-testid="landing-map-section">
+      <section className="mx-auto mt-32 max-w-[1280px] px-5 md:px-8" data-testid="landing-map-section">
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <motion.div {...fade}>
             <h2 className="font-serif text-3xl font-semibold md:text-4xl">{t("map.landingTitle")}</h2>
@@ -197,10 +197,8 @@ export default function Landing() {
         </div>
       </section>
 
-      </div>
-      <Blend to="dusk" sun="82%" />
       {/* Upcoming */}
-      <section className="mx-auto mt-6 max-w-[1280px] px-5 md:px-8" data-testid="upcoming-section">
+      <section className="mx-auto mt-28 max-w-[1280px] px-5 md:px-8" data-testid="upcoming-section">
         <div className="mb-8 flex items-end justify-between">
           <h2 className="font-serif text-3xl font-semibold">{t("landing.upcoming")}</h2>
           <Link to="/challenges" className="flex items-center gap-1 text-sm text-copper hover:underline" data-testid="landing-see-all">

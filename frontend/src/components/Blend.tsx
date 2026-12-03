@@ -12,7 +12,7 @@ const FLIES = [
 // The seam where a bright (dawn) zone meets a dark (dusk) zone: gradient sky, glowing horizon, a breathing sun.
 export default function Blend({ to, sun = "70%", className }: { to: "dusk" | "dawn"; sun?: string; className?: string }) {
   return (
-    <div className={cn(to === "dusk" ? "blend-to-dusk" : "blend-to-dawn", "h-40 md:h-56", className)} aria-hidden data-testid={`blend-to-${to}`}>
+    <div className={cn(to === "dusk" ? "blend-to-dusk" : "blend-to-dawn", "h-56 md:h-80", className)} aria-hidden data-testid={`blend-to-${to}`}>
       <div className="blend-sun" style={{ left: sun }} />
       <div className="blend-horizon" />
       {FLIES.map((f, i) => (

@@ -40,21 +40,41 @@ function ringStops(level: number): string[] {
   return ["#a08060", "#6a5440"];
 }
 
-// Paints a 1080×1920 Instagram-story card for a member's level, returned as a PNG blob.
-export async function drawLevelCard(me: Me, level: number, style: CardStyle = "dawn"): Promise<Blob> {
-  const P = PALETTES[style];
-  const t = i18n.t.bind(i18n);
+interface Assets {
+  avatar: HTMLImageElement;
+  crest: HTMLImageElement | null;
+}
+
+async function prepare(me: Me): Promise<Assets> {
   await Promise.all([
     document.fonts.load('italic 600 96px "Playfair Display Variable"'),
     document.fonts.load('600 64px "Playfair Display Variable"'),
     document.fonts.load('500 36px "Instrument Sans Variable"'),
   ]).catch(() => undefined);
   const avatar = await loadImage(me.avatar);
+  const crest = me.champion
+    ? await loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(crestSvg(150))).catch(() => null)
+    : null;
+  return { avatar, crest };
+}
 
-  const c = document.createElement("canvas");
-  c.width = W;
-  c.height = H;
-  const g = c.getContext("2d")!;
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
+const ease = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
+
+// Fireflies: fixed seeds so every frame (and the still image) is deterministic.
+const FLIES = Array.from({ length: 22 }, (_, i) => ({
+  x: ((i * 397) % 1000) / 1000, y: 0.45 + ((i * 211) % 500) / 1000, sp: 0.4 + ((i * 37) % 10) / 12, ph: i * 1.7, r: 3 + (i % 3) * 1.5,
+}));
+
+// Paints one frame of the story card in 1080×1920 space. ts = seconds into the animation, null = still image.
+function paint(g: CanvasRenderingContext2D, me: Me, level: number, style: CardStyle, A: Assets, ts: number | null) {
+  const P = PALETTES[style];
+  const t = i18n.t.bind(i18n);
+  const anim = ts !== null;
+  const s = ts ?? 99;
+  const rise = anim ? ease(s / 2.6) : 1;
+  const breath = anim ? Math.sin(s * 1.6) : 0;
+  const reveal = anim ? ease((s - 0.9) / 1.2) : 1;
 
   // calm linen → sage sky
   const bg = g.createLinearGradient(0, 0, 0, H);
@@ -63,9 +83,11 @@ export async function drawLevelCard(me: Me, level: number, style: CardStyle = "d
   g.fillRect(0, 0, W, H);
 
   // soft sun
-  const sun = g.createRadialGradient(W * 0.72, P.sunY, 20, W * 0.72, P.sunY, 520);
+  const sunY = P.sunY + (1 - rise) * 1100;
+  const sunR = 520 * (1 + 0.06 * breath);
+  const sun = g.createRadialGradient(W * 0.72, sunY, 20, W * 0.72, sunY, sunR);
   sun.addColorStop(0, P.sun);
-  sun.addColorStop(1, "rgba(0,0,0,0)");
+  sun.addColorStop(1, P.sun.replace(/[\d.]+\)$/, "0)"));
   g.fillStyle = sun;
   g.fillRect(0, 0, W, H);
 
@@ -78,6 +100,19 @@ export async function drawLevelCard(me: Me, level: number, style: CardStyle = "d
     g.moveTo(0, y);
     g.bezierCurveTo(260, y - 90 + i * 4, 620, y + 110 - i * 5, W, y - 30);
     g.stroke();
+  }
+
+  // fireflies
+  for (const f of FLIES) {
+    const drift = anim ? s * f.sp : f.ph;
+    const x = f.x * W + Math.sin(drift * 1.3 + f.ph) * 60;
+    const y = f.y * H - ((anim ? s * 40 * f.sp : 0) % 260) + Math.cos(drift + f.ph) * 30;
+    const a = anim ? 0.35 + 0.65 * Math.abs(Math.sin(s * 2 * f.sp + f.ph)) : 0.7;
+    const glow = g.createRadialGradient(x, y, 0, x, y, f.r * 6);
+    glow.addColorStop(0, `rgba(255,231,168,${a})`);
+    glow.addColorStop(1, "rgba(255,231,168,0)");
+    g.fillStyle = glow;
+    g.fillRect(x - f.r * 6, y - f.r * 6, f.r * 12, f.r * 12);
   }
 
   // frame
@@ -104,7 +139,7 @@ export async function drawLevelCard(me: Me, level: number, style: CardStyle = "d
   stops.forEach((s, i) => ring.addColorStop(i / Math.max(1, stops.length - 1), s));
   g.save();
   g.shadowColor = "rgba(181,121,74,0.45)";
-  g.shadowBlur = 60;
+  g.shadowBlur = 60 + 25 * breath;
   g.beginPath();
   g.arc(cx, cy, r + 22, 0, Math.PI * 2);
   g.fillStyle = ring;
@@ -114,7 +149,7 @@ export async function drawLevelCard(me: Me, level: number, style: CardStyle = "d
   g.beginPath();
   g.arc(cx, cy, r, 0, Math.PI * 2);
   g.clip();
-  g.drawImage(avatar, cx - r, cy - r, r * 2, r * 2);
+  g.drawImage(A.avatar, cx - r, cy - r, r * 2, r * 2);
   g.restore();
 
   // level medallion
@@ -129,8 +164,9 @@ export async function drawLevelCard(me: Me, level: number, style: CardStyle = "d
   g.font = '600 80px "Playfair Display Variable", serif';
   g.fillText(String(level), cx + r * 0.72, cy + r * 0.72 + 28);
 
+  g.globalAlpha = reveal;
   if (me.champion) {
-    const crest = await loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(crestSvg(150))).catch(() => null);
+    const crest = A.crest;
     if (crest) {
       g.save();
       g.shadowColor = "rgba(241,213,138,0.8)";
@@ -175,5 +211,74 @@ export async function drawLevelCard(me: Me, level: number, style: CardStyle = "d
   g.font = '500 28px "Instrument Sans Variable", sans-serif';
   g.fillText(t("card.footer"), W / 2, 1760);
 
+  g.globalAlpha = 1;
+}
+
+function canvas(scale: number) {
+  const c = document.createElement("canvas");
+  c.width = Math.round(W * scale);
+  c.height = Math.round(H * scale);
+  const g = c.getContext("2d")!;
+  g.scale(scale, scale);
+  return { c, g };
+}
+
+export async function drawLevelCard(me: Me, level: number, style: CardStyle = "dawn"): Promise<Blob> {
+  const A = await prepare(me);
+  const { c, g } = canvas(1);
+  paint(g, me, level, style, A, null);
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error("canvas"))), "image/png"));
+}
+
+export const VIDEO_SECONDS = 6;
+
+// Live looping preview on a visible canvas; returns a stop function.
+export async function animateLevelCard(target: HTMLCanvasElement, me: Me, level: number, style: CardStyle): Promise<() => void> {
+  const A = await prepare(me);
+  const scale = target.width / W;
+  const g = target.getContext("2d")!;
+  let raf = 0;
+  const start = performance.now();
+  const loop = (now: number) => {
+    g.setTransform(scale, 0, 0, scale, 0, 0);
+    paint(g, me, level, style, A, ((now - start) / 1000) % VIDEO_SECONDS);
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  return () => cancelAnimationFrame(raf);
+}
+
+export function videoMime(): string | null {
+  if (typeof MediaRecorder === "undefined") return null;
+  return ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m)) ?? null;
+}
+
+// Records the animation (real time, VIDEO_SECONDS) at 720×1280 into an MP4 (or WebM where MP4 isn't supported).
+export async function recordLevelCardVideo(me: Me, level: number, style: CardStyle, onProgress?: (p: number) => void): Promise<{ blob: Blob; ext: string }> {
+  const mime = videoMime();
+  if (!mime) throw new Error("no-recorder");
+  const A = await prepare(me);
+  const { c, g } = canvas(720 / W);
+  paint(g, me, level, style, A, 0);
+  const stream = c.captureStream(30);
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6_000_000 });
+  const chunks: Blob[] = [];
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  const done = new Promise<void>((res) => (rec.onstop = () => res()));
+  rec.start(250);
+  const start = performance.now();
+  await new Promise<void>((res) => {
+    const loop = (now: number) => {
+      const sec = (now - start) / 1000;
+      paint(g, me, level, style, A, Math.min(sec, VIDEO_SECONDS));
+      onProgress?.(clamp(sec / VIDEO_SECONDS));
+      if (sec < VIDEO_SECONDS) requestAnimationFrame(loop);
+      else res();
+    };
+    requestAnimationFrame(loop);
+  });
+  rec.stop();
+  await done;
+  stream.getTracks().forEach((tr) => tr.stop());
+  return { blob: new Blob(chunks, { type: mime.split(";")[0] }), ext: mime.includes("mp4") ? "mp4" : "webm" };
 }

@@ -38,10 +38,10 @@ export default function ImpactMap({ height = 520, interactive = true, className 
     const on = f?.properties.name === selected;
     const crowned = f?.properties.name === reign?.district;
     return {
-      color: on ? "#1f2b25" : crowned ? "#c9963f" : s > 0 ? "#b5794a" : "#a99f8a",
+      color: on ? "#eef0e8" : crowned ? "#f1d58a" : s > 0 ? "#d9a066" : "#3e4f44",
       weight: on ? 2.5 : crowned ? 2.5 : 1.2,
-      fillColor: s > 0 ? "#d9a066" : "#e9e4d8",
-      fillOpacity: s > 0 ? 0.15 + s * 0.5 : 0.35,
+      fillColor: s > 0 ? "#d9a066" : "#1d2923",
+      fillOpacity: s > 0 ? 0.12 + s * 0.55 : 0.35,
       className: crowned ? "district-crowned" : s > 0.45 ? "district-lit" : undefined,
     };
   };
@@ -66,7 +66,7 @@ export default function ImpactMap({ height = 520, interactive = true, className 
             </Marker>
           )}
           {(impact.data?.pins ?? []).map((p) => (
-            <CircleMarker key={p.id} center={[p.lat, p.lng]} radius={7} pathOptions={{ color: "#fbf8f2", weight: 2, fillColor: TYPE_COLOR[p.type], fillOpacity: 1, className: "pin-pulse" }}>
+            <CircleMarker key={p.id} center={[p.lat, p.lng]} radius={7} pathOptions={{ color: "#16201b", weight: 2, fillColor: TYPE_COLOR[p.type], fillOpacity: 1, className: "pin-pulse" }}>
               <Popup>
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-wider opacity-60">{t(`types.${p.type}`)}{p.district && ` · ${p.district}`}</p>
