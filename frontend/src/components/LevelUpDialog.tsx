@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useMe } from "@/lib/hooks";
 import LevelAvatar from "@/components/LevelAvatar";
 import Burst from "@/components/Burst";
+import LevelCardButton from "@/components/LevelCardButton";
 
 export function LevelUpBanner({ level }: { level: number }) {
   const { t } = useTranslation();
@@ -21,6 +22,7 @@ export function LevelUpBanner({ level }: { level: number }) {
       <div>
         <p className="font-serif text-lg text-copper">{t("character.levelUp", { n: level })}</p>
         <p className="text-xs text-muted-foreground">{t("character.levelUpSub", { name: t(`levels.${level}`) })}</p>
+        <LevelCardButton level={level} className="mt-2 h-8 px-3 text-xs" />
       </div>
     </motion.div>
   );
@@ -40,7 +42,10 @@ export default function LevelUpDialog({ level, onClose }: { level: number | null
             </motion.div>
             <DialogTitle className="font-serif text-3xl">{t("character.levelUp", { n: level })}</DialogTitle>
             <p className="text-sm text-muted-foreground">{t("character.levelUpSub", { name: t(`levels.${level}`) })}</p>
-            <Button onClick={onClose} data-testid="level-up-close">{t("reveal.close")}</Button>
+            <div className="flex gap-2">
+              <LevelCardButton level={level} variant="default" />
+              <Button variant="outline" onClick={onClose} data-testid="level-up-close">{t("reveal.close")}</Button>
+            </div>
           </div>
         )}
       </DialogContent>

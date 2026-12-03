@@ -1,21 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ClerkProvider, useAuth } from "@clerk/react";
-import { dark } from "@clerk/ui/themes";
 import { useQueryClient } from "@tanstack/react-query";
 import { setTokenGetter } from "@/lib/api";
 
 const appearance = {
-  theme: dark,
-  captcha: { theme: "dark" as const },
+  captcha: { theme: "light" as const },
   variables: {
     colorPrimary: "#2d6a4f",
     colorPrimaryForeground: "#ffffff",
-    colorBackground: "#161b18",
-    colorForeground: "#f3f4f1",
-    colorInput: "#1f2622",
-    colorInputForeground: "#f3f4f1",
-    colorBorder: "#3e4c43",
+    colorBackground: "#fbf8f2",
+    colorForeground: "#1f2b25",
+    colorInput: "#ffffff",
+    colorInputForeground: "#1f2b25",
+    colorBorder: "#ddd5c5",
     fontFamily: "'Instrument Sans Variable', system-ui, sans-serif",
     borderRadius: "0.5rem",
   },

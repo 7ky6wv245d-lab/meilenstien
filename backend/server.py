@@ -15,7 +15,7 @@ load_dotenv(ROOT_DIR / '.env')
 from lib.db import client, ensure_indexes  # noqa: E402
 from lib.storage import init_storage  # noqa: E402
 from clerk_auth import clerk_router  # noqa: E402
-from routers import admin, challenges, community, impact, members, rewards, steps  # noqa: E402
+from routers import admin, challenges, community, impact, members, rewards, rivalry, steps  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -44,7 +44,7 @@ async def root():
     return {"message": "Meilenstein API"}
 
 
-for module in (members, challenges, rewards, community, admin, impact, steps):
+for module in (members, challenges, rewards, community, admin, impact, steps, rivalry):
     api_router.include_router(module.router)
 
 app.add_middleware(

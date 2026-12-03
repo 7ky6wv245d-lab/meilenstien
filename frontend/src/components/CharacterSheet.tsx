@@ -4,6 +4,7 @@ import { Award, Footprints, Heart, HeartHandshake, Lock, Map, MessageCircle, Mou
 import type { Me } from "@/lib/types";
 import { fmtNum } from "@/lib/format";
 import LevelAvatar from "@/components/LevelAvatar";
+import LevelCardButton from "@/components/LevelCardButton";
 
 export const BADGES = [
   { id: "first_chapter", icon: Award },
@@ -36,6 +37,7 @@ export default function CharacterSheet({ me }: { me: Me }) {
           <span className="rounded-full border border-copper/50 px-3 py-1 text-xs uppercase tracking-[0.2em] text-copper" data-testid="character-rank">
             {t(`levels.${c.level}`)}
           </span>
+          <LevelCardButton className="h-8 rounded-full px-3 text-xs" />
         </div>
         <div className="min-w-0">
           <p className="text-xs uppercase tracking-[0.25em] text-copper">{t("character.title")}</p>

@@ -22,4 +22,7 @@ certificates, vouchers (single-use, assigned on completion of partner challenges
 - Live activity ticker (/api/activity) on landing, community, map. City quest bar (1000 km) on landing.
 - Step import: POST /api/steps/import (Apple Health export.zip/export.xml, or CSV date+steps). Stored per day in step_days ($max), credited to joined open step challenges from max(start, join date) via participation.imported_steps (idempotent).
 - Installable PWA: public/manifest.webmanifest, public/sw.js (never caches /api), install button (menu, landing) + mobile banner; 5-tab mobile nav.
+- District Rivalry (/api/rivalry, routers/rivalry.py): calendar-month contest, points per finished chapter in a district (clean-up 10, run 6, steps 4; ties: clean-ups, members). Last finished month's winner = reigning crest on the map (Crest marker + glowing border) until the next winner; hall of champions (12 months). Shown on /map and landing (RivalryBoard).
+- Story card: client canvas 1080x1920 PNG (lib/levelCard.ts) via LevelCardButton — on the character sheet, level-up dialog and certificate reveal level-up banner. Download only.
+- Theme: light, calm "linen & sage" palette (index.css tokens); certificate artwork stays dark.
 Deferred: native store app, live Apple Health/Health Connect sync, payments/medals, push, Resend email, leaderboards, CMS.

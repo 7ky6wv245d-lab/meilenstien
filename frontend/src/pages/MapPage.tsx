@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import ImpactMap from "@/components/ImpactMap";
 import ActivityTicker from "@/components/ActivityTicker";
+import RivalryBoard from "@/components/RivalryBoard";
 
 export default function MapPage() {
   const { t } = useTranslation();
@@ -11,8 +12,9 @@ export default function MapPage() {
         <p className="mt-3 max-w-xl text-muted-foreground">{t("map.subtitle")}</p>
       </div>
       <div className="mt-8"><ActivityTicker /></div>
-      <div className="mx-auto mt-8 max-w-[1280px] px-5 md:px-8">
-        <ImpactMap height="min(70vh, 680px)" />
+      <div className="mx-auto mt-8 grid max-w-[1280px] gap-6 px-5 md:px-8 lg:grid-cols-12">
+        <ImpactMap height="min(72vh, 720px)" className="lg:col-span-8" />
+        <RivalryBoard className="lg:col-span-4" />
       </div>
     </div>
   );

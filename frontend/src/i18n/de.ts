@@ -104,6 +104,13 @@ const de = {
     android: "Android: Health Connect bzw. deine Fitness-App → Daten als CSV exportieren (Spalten Datum + Schritte) → hier hochladen.",
     result: "{{days}} Tage gelesen · {{steps}} Schritte", credited: "+{{n}} Schritte für „{{c}}“", nothing: "Keine neuen Schritte für deine offenen Herausforderungen.", completedOne: "Vollendet: „{{c}}“",
   },
+  rivalry: {
+    title: "Bezirks-Rivalität", subtitle: "Ein freundlicher Wettstreit jeden Monat: Welcher Bezirk leuchtet am hellsten?",
+    month: "Runde {{m}}", daysLeft: "noch {{n}} Tage", lastDay: "letzter Tag!", points: "{{n}} Pkt.", rules: "Clean-up 10 · Lauf 6 · Schritte 4 Punkte pro vollendetem Kapitel im Bezirk.",
+    reigning: "Amtierender Champion", crestOf: "Wappen des {{m}}", hall: "Halle der Champions", noHall: "Die erste Krone wird am Monatsende vergeben.", empty: "Noch keine Punkte diesen Monat — jedes Kapitel zählt.",
+    members: "{{n}} Mitglieder", leader: "Führt",
+  },
+  card: { button: "Story-Karte", title: "Deine Story-Karte", text: "Lade die Karte herunter und teile sie in deiner Instagram-Story.", download: "Bild herunterladen", making: "Wird gemalt …", level: "STUFE {{n}}", footer: "Bewegung & Fürsorge · Berlin", badges: "{{n}} Abzeichen", districts: "{{n}} Bezirke", xp: "{{n}} EP" },
   install: { button: "App installieren", title: "Meilenstein auf dem Handy", text: "Installiere Meilenstein auf deinem Startbildschirm — Vollbild, schneller Start, wie eine echte App.", ios: "Auf dem iPhone: Teilen-Symbol tippen → „Zum Home-Bildschirm“.", later: "Später", done: "Installiert" },
 };
 export default de;

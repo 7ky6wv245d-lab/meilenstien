@@ -61,42 +61,42 @@
 }
 
 :root, .dark {
-    --background: #0e1111;
-    --foreground: #f3f4f1;
-    --surface: #161b18;
-    --surface-2: #1f2622;
-    --card: #161b18;
-    --card-foreground: #f3f4f1;
-    --popover: #1f2622;
-    --popover-foreground: #f3f4f1;
+    --background: #f3efe6;
+    --foreground: #1f2b25;
+    --surface: #fbf8f2;
+    --surface-2: #ebe6da;
+    --card: #fbf8f2;
+    --card-foreground: #1f2b25;
+    --popover: #fbf8f2;
+    --popover-foreground: #1f2b25;
     --primary: #2d6a4f;
     --primary-foreground: #ffffff;
-    --secondary: #1f2622;
-    --secondary-foreground: #f3f4f1;
-    --muted: #1f2622;
-    --muted-foreground: #a3b18a;
-    --accent: #1b4332;
-    --accent-foreground: #d8f3dc;
-    --destructive: #e76f51;
-    --border: #28332c;
-    --input: #3e4c43;
+    --secondary: #e7e2d5;
+    --secondary-foreground: #1f2b25;
+    --muted: #ebe6da;
+    --muted-foreground: #5f6f63;
+    --accent: #dce9dd;
+    --accent-foreground: #1b4332;
+    --destructive: #c4553a;
+    --border: #ddd5c5;
+    --input: #cdc5b3;
     --ring: #52b788;
-    --copper: #d4a373;
-    --moss: #a3b18a;
+    --copper: #b5794a;
+    --moss: #7d8f62;
     --forest: #1b4332;
     --chart-1: #52b788;
     --chart-2: #d4a373;
     --chart-3: #e76f51;
     --chart-4: #588157;
-    --chart-5: #3e4c43;
+    --chart-5: #a99f8a;
     --radius: 0.5rem;
-    --sidebar: #161b18;
-    --sidebar-foreground: #f3f4f1;
+    --sidebar: #fbf8f2;
+    --sidebar-foreground: #1f2b25;
     --sidebar-primary: #2d6a4f;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #1f2622;
-    --sidebar-accent-foreground: #f3f4f1;
-    --sidebar-border: #28332c;
+    --sidebar-accent: #ebe6da;
+    --sidebar-accent-foreground: #1f2b25;
+    --sidebar-border: #ddd5c5;
     --sidebar-ring: #52b788;
 }
 
@@ -144,7 +144,7 @@
 }
 
 .grain {
-  background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(60,50,30,0.035) 1px, transparent 1px);
   background-size: 3px 3px;
 }
 .tnum { font-variant-numeric: tabular-nums; }
@@ -153,15 +153,27 @@
 .leaflet-container { font-family: inherit; background: var(--background); }
 .district-lit { animation: glow 3.2s ease-in-out infinite; }
 .pin-pulse { animation: pin 2.4s ease-in-out infinite; }
-.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #161b18; color: #f3f4f1; border: 1px solid #3e4c43; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #fbf8f2; color: #1f2b25; border: 1px solid #ddd5c5; box-shadow: 0 8px 24px rgba(60,50,30,0.15); }
 .leaflet-popup-content { margin: 12px 14px; }
-.leaflet-tooltip.district-tip { background: #0e1111; color: #f3f4f1; border: 1px solid #3e4c43; box-shadow: none; font-size: 11px; }
+.leaflet-tooltip.district-tip { background: #fbf8f2; color: #1f2b25; border: 1px solid #ddd5c5; box-shadow: none; font-size: 11px; }
 .leaflet-tooltip.district-tip::before { display: none; }
-.leaflet-control-attribution { background: rgba(14,17,17,0.7) !important; color: #7a857f !important; font-size: 9px; }
-.leaflet-control-attribution a { color: #9fb8ad !important; }
-.leaflet-bar a { background: #161b18; color: #f3f4f1; border-color: #3e4c43; }
+.leaflet-control-attribution { background: rgba(251,248,242,0.8) !important; color: #5f6f63 !important; font-size: 9px; }
+.leaflet-control-attribution a { color: #2d6a4f !important; }
+.leaflet-bar a { background: #fbf8f2; color: #1f2b25; border-color: #ddd5c5; }
 @media (prefers-reduced-motion: reduce) {
   .district-lit, .pin-pulse, .animate-marquee { animation: none; }
 }
 /* OSM tiles re-toned to the dark earthy palette */
-.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(0.75) brightness(0.75) contrast(0.9); opacity: 0.55; }
+.leaflet-tile-pane { filter: grayscale(0.7) sepia(0.18) brightness(1.04) contrast(0.92); opacity: 0.7; }
+
+/* District rivalry crest */
+.crest-marker { background: none; border: 0; }
+.crest-glow { filter: drop-shadow(0 0 8px rgba(201,150,63,0.7)); }
+.crest-bob { animation: bob 3.6s ease-in-out infinite; }
+.district-crowned { animation: crowned 2.8s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes crowned {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(201,150,63,0.5)); }
+  50% { filter: drop-shadow(0 0 18px rgba(241,213,138,0.95)); }
+}
+@media (prefers-reduced-motion: reduce) { .crest-bob, .district-crowned { animation: none; } }

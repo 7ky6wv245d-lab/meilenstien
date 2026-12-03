@@ -232,6 +232,33 @@ class StepImportResult(BaseModel):
     level_up: Optional[int] = None
 
 
+class RivalryRow(BaseModel):
+    district: str
+    points: int = 0
+    cleanups: int = 0
+    runs: int = 0
+    steps: int = 0
+    members: int = 0
+
+
+class Champion(BaseModel):
+    month: str  # YYYY-MM
+    district: str
+    points: int
+    cleanups: int
+    lat: float
+    lng: float
+
+
+class Rivalry(BaseModel):
+    month: str
+    month_end: str
+    days_left: int
+    standings: list[RivalryRow]
+    reigning: Optional[Champion] = None
+    champions: list[Champion] = []
+
+
 class VoucherMintIn(BaseModel):
     partner: str = Field(min_length=2)
     discount_label: str = ""

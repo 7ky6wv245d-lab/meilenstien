@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-const COLORS = ["#d4a373", "#52b788", "#e6c16a", "#f3f4f1", "#9fb8ad"];
+const COLORS = ["#d4a373", "#52b788", "#e6c16a", "#2d6a4f", "#9fb8ad"];
 
 // A short celebratory burst of copper and green flecks.
 export default function Burst({ count = 26 }: { count?: number }) {

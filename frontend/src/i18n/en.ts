@@ -106,6 +106,13 @@ const en: Dict = {
     android: "Android: Health Connect or your fitness app → export data as CSV (date + steps columns) → upload here.",
     result: "{{days}} days read · {{steps}} steps", credited: "+{{n}} steps for “{{c}}”", nothing: "No new steps for your open challenges.", completedOne: "Finished: “{{c}}”",
   },
+  rivalry: {
+    title: "District Rivalry", subtitle: "A friendly contest every month: which district glows brightest?",
+    month: "Round {{m}}", daysLeft: "{{n}} days left", lastDay: "last day!", points: "{{n}} pts", rules: "Clean-up 10 · Run 6 · Steps 4 points per finished chapter in the district.",
+    reigning: "Reigning champion", crestOf: "Crest of {{m}}", hall: "Hall of champions", noHall: "The first crown is awarded at the end of the month.", empty: "No points yet this month — every chapter counts.",
+    members: "{{n}} members", leader: "Leading",
+  },
+  card: { button: "Story card", title: "Your story card", text: "Download the card and share it in your Instagram story.", download: "Download image", making: "Painting …", level: "LEVEL {{n}}", footer: "Movement & Care · Berlin", badges: "{{n}} badges", districts: "{{n}} districts", xp: "{{n}} XP" },
   install: { button: "Install app", title: "Meilenstein on your phone", text: "Install Meilenstein on your home screen — full screen, quick start, like a real app.", ios: "On iPhone: tap the Share icon → “Add to Home Screen”.", later: "Later", done: "Installed" },
 };
 export default en;

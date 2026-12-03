@@ -54,7 +54,7 @@ export function InstallBanner() {
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
-          className="fixed inset-x-3 bottom-[76px] z-40 flex items-center gap-3 rounded-xl border border-copper/40 bg-surface/95 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur md:hidden"
+          className="fixed inset-x-3 bottom-[76px] z-40 flex items-center gap-3 rounded-xl border border-copper/40 bg-surface/95 p-3 shadow-[0_12px_32px_rgba(60,50,30,0.2)] backdrop-blur md:hidden"
           data-testid="install-banner"
         >
           <img src="/icon-192.png" alt="" className="size-10 rounded-lg" />

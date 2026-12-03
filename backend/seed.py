@@ -150,6 +150,13 @@ HISTORY = [
     ("run", "Schlosspark Charlottenburg 5k", "Charlottenburg Palace Park 5k", 5, (52.5250, 13.2950), 3),
     ("steps", "Wedding Kiezspaziergang", "Wedding Neighbourhood Walk", 25000, (52.5500, 13.3600), 3),
 ]
+# Earlier months, so the rivalry has a reigning champion and a hall of champions: (…, days_ago)
+PAST = [
+    ("cleanup", "Herbstlaub Clean-up Neukölln", "Autumn Leaves Clean-up Neukölln", 1, (52.4810, 13.4350), 6, 10),
+    ("steps", "Schlachtensee Schrittrunde", "Schlachtensee Step Round", 20000, (52.4400, 13.2150), 3, 12),
+    ("run", "Pankower Parklauf", "Pankow Park Run", 6, (52.5700, 13.4100), 5, 40),
+    ("cleanup", "Rummelsburger Bucht Clean-up", "Rummelsburg Bay Clean-up", 1, (52.4960, 13.4900), 3, 42),
+]
 
 
 async def seed_geo_and_history(now: datetime):
@@ -158,15 +165,16 @@ async def seed_geo_and_history(now: datetime):
     for t, (lat, lng) in PINS.items():
         await db.challenges.update_one({"title_de": t, "lat": None}, {"$set": {"lat": lat, "lng": lng, "district": district_at(lat, lng)}})
         await db.challenges.update_one({"title_de": t, "lat": {"$exists": False}}, {"$set": {"lat": lat, "lng": lng, "district": district_at(lat, lng)}})
-    for hi, (ctype, tde, ten, goal, (lat, lng), n) in enumerate(HISTORY):
+    for hi, (ctype, tde, ten, goal, (lat, lng), n, *ago) in enumerate([(*h, 0) for h in HISTORY] + PAST):
+        days_ago = ago[0] if ago else 0
         if await db.challenges.find_one({"title_de": tde}):
             continue
         unit = {"run": "km", "steps": "steps", "cleanup": "rsvp"}[ctype]
-        ch = Challenge(type=ctype, title_de=tde, title_en=ten, location=tde, start_date=d(-40 + hi), end_date=d(-30 + hi),
+        ch = Challenge(type=ctype, title_de=tde, title_en=ten, location=tde, start_date=d(-days_ago - 7), end_date=d(-days_ago),
                        goal=goal, unit=unit, status="archived", district=district_at(lat, lng), lat=lat, lng=lng, participant_count=n)
         await db.challenges.insert_one(ch.model_dump())
         for k, (uid, name, idx) in enumerate(PERSONAS[hi % 4: hi % 4 + n]):
-            done_at = now - timedelta(hours=5 * hi + k * 2 + 1)
+            done_at = now - timedelta(days=days_ago, hours=(2 * k + 1) if days_ago else 5 * hi + k * 2 + 1)
             seq = await db.counters.find_one_and_update({"_id": "certificate"}, {"$inc": {"n": 1}}, upsert=True, return_document=True)
             cert = Certificate(serial=f"MS-{now.year}-{seq['n']:05d}", user_id=uid, game_name=name, avatar=PORTRAITS[idx],
                                challenge_id=ch.id, challenge_title_de=tde, challenge_title_en=ten, challenge_type=ctype,

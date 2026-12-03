@@ -16,6 +16,7 @@ import DragToJoin from "@/components/DragToJoin";
 import PostCard from "@/components/PostCard";
 import ActivityTicker from "@/components/ActivityTicker";
 import ImpactMap from "@/components/ImpactMap";
+import RivalryBoard from "@/components/RivalryBoard";
 import { InstallButton } from "@/components/InstallPrompt";
 import { cn } from "@/lib/utils";
 
@@ -184,7 +185,10 @@ export default function Landing() {
             {t("map.full")} <ArrowUpRight className="size-4" />
           </Link>
         </div>
-        <ImpactMap height={460} interactive={false} />
+        <div className="grid gap-6 lg:grid-cols-12">
+          <ImpactMap height={480} interactive={false} className="lg:col-span-8" />
+          <RivalryBoard compact className="lg:col-span-4" />
+        </div>
       </section>
 
       {/* Upcoming */}
@@ -214,7 +218,7 @@ export default function Landing() {
               src={p}
               alt=""
               whileHover={{ y: -10, rotate: 0, zIndex: 10 }}
-              className="absolute size-40 rounded-full object-cover shadow-[0_12px_32px_rgba(0,0,0,0.6)] ring-2 ring-copper/50"
+              className="absolute size-40 rounded-full object-cover shadow-[0_12px_32px_rgba(60,50,30,0.22)] ring-2 ring-copper/50"
               style={{ left: `${i * 16}%`, top: i % 2 ? "30%" : "4%", rotate: (i - 2) * 4 }}
             />
           ))}
@@ -236,7 +240,7 @@ export default function Landing() {
       {/* Install */}
       <section className="mx-auto mt-28 max-w-[1280px] px-5 md:px-8" data-testid="landing-install-section">
         <motion.div {...fade} className="flex flex-col items-start gap-5 rounded-xl border border-border bg-surface p-6 md:flex-row md:items-center md:p-8">
-          <img src="/icon-192.png" alt="" className="size-16 rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.6)]" />
+          <img src="/icon-192.png" alt="" className="size-16 rounded-2xl shadow-[0_12px_32px_rgba(60,50,30,0.22)]" />
           <div className="flex-1">
             <h3 className="font-serif text-2xl">{t("install.title")}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{t("install.text")}</p>

@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { CircleMarker, GeoJSON, MapContainer, Popup, TileLayer } from "react-leaflet";
+import { CircleMarker, GeoJSON, MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
+import { divIcon } from "leaflet";
 import type { Layer, PathOptions } from "leaflet";
 import type { Feature, Geometry } from "geojson";
 import "leaflet/dist/leaflet.css";
@@ -9,6 +10,10 @@ import { BERLIN, TILE_ATTR, TILE_URL, TYPE_COLOR, useDistricts, useImpact } from
 import type { DistrictImpact } from "@/lib/types";
 import { fmtNum, title } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { crestSvg } from "@/components/Crest";
+import { useRivalry } from "@/components/RivalryBoard";
+
+const CREST_ICON = divIcon({ html: `<div class="crest-glow crest-bob">${crestSvg(44)}</div>`, className: "crest-marker", iconSize: [44, 51], iconAnchor: [22, 26] });
 
 const score = (d?: DistrictImpact) => (d ? d.completions * 2 + d.active_challenges + d.km / 10 + d.steps / 50000 : 0);
 
@@ -22,6 +27,7 @@ export default function ImpactMap({ height = 520, interactive = true, className 
   const { t } = useTranslation();
   const geo = useDistricts();
   const impact = useImpact();
+  const reign = useRivalry().data?.reigning ?? null;
   const [selected, setSelected] = useState<string | null>(null);
   const byName = useMemo(() => new Map((impact.data?.districts ?? []).map((d) => [d.name, d])), [impact.data]);
   const max = Math.max(1, ...[...byName.values()].map(score));
@@ -30,12 +36,13 @@ export default function ImpactMap({ height = 520, interactive = true, className 
   const style = (f?: Feature<Geometry, { name: string }>): PathOptions => {
     const s = score(byName.get(f?.properties.name ?? "")) / max;
     const on = f?.properties.name === selected;
+    const crowned = f?.properties.name === reign?.district;
     return {
-      color: on ? "#f3f4f1" : s > 0 ? "#d4a373" : "#3e4c43",
-      weight: on ? 2.5 : 1.2,
-      fillColor: s > 0 ? "#d4a373" : "#1f2622",
-      fillOpacity: s > 0 ? 0.12 + s * 0.6 : 0.25,
-      className: s > 0.45 ? "district-lit" : undefined,
+      color: on ? "#1f2b25" : crowned ? "#c9963f" : s > 0 ? "#b5794a" : "#a99f8a",
+      weight: on ? 2.5 : crowned ? 2.5 : 1.2,
+      fillColor: s > 0 ? "#d9a066" : "#e9e4d8",
+      fillOpacity: s > 0 ? 0.15 + s * 0.5 : 0.35,
+      className: crowned ? "district-crowned" : s > 0.45 ? "district-lit" : undefined,
     };
   };
 
@@ -47,11 +54,19 @@ export default function ImpactMap({ height = 520, interactive = true, className 
   return (
     <div className={cn("relative isolate overflow-hidden rounded-xl border border-border", className)} style={{ height }} data-testid="impact-map">
       {geo.data && (
-        <MapContainer center={BERLIN} zoom={10} minZoom={9} maxZoom={15} scrollWheelZoom={interactive} dragging={interactive} zoomControl={interactive} className="size-full bg-background">
+        <MapContainer center={BERLIN} zoom={10} minZoom={9} maxZoom={15} scrollWheelZoom={interactive} dragging={interactive} zoomControl={interactive} className="size-full bg-surface-2">
           <TileLayer url={TILE_URL} attribution={TILE_ATTR} />
-          <GeoJSON key={`${impact.dataUpdatedAt}-${selected}`} data={geo.data} style={style} onEachFeature={onEach} />
+          <GeoJSON key={`${impact.dataUpdatedAt}-${selected}-${reign?.district}`} data={geo.data} style={style} onEachFeature={onEach} />
+          {reign && (
+            <Marker position={[reign.lat, reign.lng]} icon={CREST_ICON} eventHandlers={{ click: () => setSelected(reign.district) }}>
+              <Popup>
+                <p className="font-serif text-sm font-semibold" data-testid="map-crest-popup">{t("rivalry.reigning")}: {reign.district}</p>
+                <p className="text-xs opacity-70">{t("rivalry.points", { n: reign.points })}</p>
+              </Popup>
+            </Marker>
+          )}
           {(impact.data?.pins ?? []).map((p) => (
-            <CircleMarker key={p.id} center={[p.lat, p.lng]} radius={7} pathOptions={{ color: "#0e1111", weight: 2, fillColor: TYPE_COLOR[p.type], fillOpacity: 1, className: "pin-pulse" }}>
+            <CircleMarker key={p.id} center={[p.lat, p.lng]} radius={7} pathOptions={{ color: "#fbf8f2", weight: 2, fillColor: TYPE_COLOR[p.type], fillOpacity: 1, className: "pin-pulse" }}>
               <Popup>
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-wider opacity-60">{t(`types.${p.type}`)}{p.district && ` · ${p.district}`}</p>

@@ -293,3 +293,30 @@ export interface StepImportResult {
   credited: CreditedChallenge[];
   level_up: number | null;
 }
+
+export interface RivalryRow {
+  district: string;
+  points: number;
+  cleanups: number;
+  runs: number;
+  steps: number;
+  members: number;
+}
+
+export interface Champion {
+  month: string;
+  district: string;
+  points: number;
+  cleanups: number;
+  lat: number;
+  lng: number;
+}
+
+export interface Rivalry {
+  month: string;
+  month_end: string;
+  days_left: number;
+  standings: RivalryRow[];
+  reigning: Champion | null;
+  champions: Champion[];
+}

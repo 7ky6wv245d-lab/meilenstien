@@ -49,6 +49,16 @@ def district_at(lat: float, lng: float) -> Optional[str]:
     return None
 
 
+@lru_cache(maxsize=16)
+def centroid(name: str) -> tuple[float, float]:
+    """Vertex mean of the district's largest outer ring — good enough to place a crest."""
+    for f in geojson()["features"]:
+        if f["properties"]["name"] == name:
+            ring = max((poly[0] for poly in _polygons(f["geometry"])), key=len)
+            return round(sum(p[1] for p in ring) / len(ring), 5), round(sum(p[0] for p in ring) / len(ring), 5)
+    return 52.52, 13.405
+
+
 @lru_cache(maxsize=1)
 def districts() -> list[str]:
     return [f["properties"]["name"] for f in geojson()["features"]]

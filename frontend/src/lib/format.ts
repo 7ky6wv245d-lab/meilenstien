@@ -24,6 +24,11 @@ export function unitLabel(u: Unit | string): string {
   return i18n.t(`units.${u}`);
 }
 
+export function fmtMonth(ym: string): string {
+  const [y, m] = ym.split("-").map(Number);
+  return new Intl.DateTimeFormat(i18n.language === "en" ? "en-GB" : "de-DE", { month: "long", year: "numeric" }).format(new Date(y, m - 1, 15));
+}
+
 export function timeAgo(iso: string): string {
   const hasTz = /[zZ]|[+-]\d{2}:?\d{2}$/.test(iso);
   const diff = Math.max(0, (Date.now() - new Date(hasTz ? iso : iso + "Z").getTime()) / 1000);
