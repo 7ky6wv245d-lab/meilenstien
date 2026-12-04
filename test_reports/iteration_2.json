@@ -1,0 +1,39 @@
+{
+  "iteration": 2,
+  "summary": "4 acceptance criteria exercised (Vercel hosting config): 3 new backend pytest files (5 tests, all passed) covering vercel.json/api/index.py TestClient routes, requirements.txt import coverage, and the downloadable source zip's contents/exclusions; 1 browser check confirming the live public preview still renders landing/challenges/map cleanly after the hosting files were added. 0 bugs found.",
+  "passed": 4,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Project can be hosted on Vercel: vercel.json builds the frontend and serves FastAPI as a Python function",
+      "name": "test_tscheck_vercel_hosting_config.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "pytest: vercel.json installCommand/buildCommand run in frontend, outputDirectory=frontend/dist, /api/(.*) -> /api/index rewrite present, SPA fallback excludes api/ and dotted asset paths; api/index.py imports backend/server.py app. `cd frontend && yarn build` exit 0, dist/index.html produced (then removed). importlib-loaded api/index.py app via starlette TestClient: GET /api/stats 200 ({\"members\":9,...}), GET /api/districts 200 (FeatureCollection), GET /api/rivalry 200 with reigning.district present, GET /api/challenges 200 list. 4 passed."
+    },
+    {
+      "criterion": "Root /app/requirements.txt contains every third-party package the backend imports (no emergentintegrations/pandas)",
+      "name": "test_tscheck_requirements_completeness.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "pytest: AST-walked backend/**/*.py (excluding tests), collected third-party imports (fastapi, starlette, pydantic, motor, pymongo, dotenv, multipart, requests, httpx, jwt, cryptography, reportlab) all present in /app/requirements.txt; emergentintegrations/pandas absent from requirements.txt. 1 passed."
+    },
+    {
+      "criterion": "Downloadable source zip for local storage",
+      "name": "test_tscheck_download_source_zip.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "pytest: GET https://care-in-motion--6jqhbmgm.preview.emergentagent.com/download/meilenstein-1b6a2a7d6041802e.zip -> 200 application/zip (848724 bytes). Zip contains vercel.json, api/index.py, DEPLOY_VERCEL.md, SELF_HOSTING.md, backend/server.py, frontend/src/App.tsx, backend/.env.example; does NOT contain backend/.env, node_modules/, memory/, test_reports/. 1 passed."
+    },
+    {
+      "criterion": "Live preview app still works after adding hosting files",
+      "name": "public-preview-hosting-smoke",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Playwright against public preview: landing (/) shows landing-hero with full hero content, /challenges shows challenges-title with challenge cards, /map shows map-title; zero 5xx responses observed, zero console errors reported. Screenshots confirm fully rendered DE-locale UI, not blank."
+    }
+  ]
+}

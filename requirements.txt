@@ -1,0 +1,14 @@
+# Slim dependency list for the Vercel Python function (api/index.py).
+# The full dev environment list stays in backend/requirements.txt.
+fastapi==0.141.1
+starlette
+pydantic>=2.6.4
+motor==3.7.1
+pymongo==4.18.2
+python-dotenv>=1.0.1
+python-multipart>=0.0.9
+requests>=2.31.0
+httpx>=0.27.0
+pyjwt>=2.10.1
+cryptography>=42.0.8
+reportlab>=4.2.0

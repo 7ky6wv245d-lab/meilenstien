@@ -31,3 +31,4 @@ certificates, vouchers (single-use, assigned on completion of partner challenges
 Deferred: native store app, live Apple Health/Health Connect sync, payments/medals, push, Resend email, leaderboards, CMS.
 
 - Interaction layer (components/Interaction.tsx): ScrollTrack (copper running-lane progress line under header with runner dot), PointerGlow (soft cursor light, desktop), Tilt (3D tilt + sheen on challenge cards).
+- Free hosting: vercel.json (frontend build → frontend/dist, rewrites /api/* → api/index.py which imports backend/server.py app; includeFiles backend/**), slim root requirements.txt, .vercelignore, DEPLOY_VERCEL.md (Atlas + Clerk + Vercel env vars), SELF_HOSTING.md (VPS + nginx). Source zip for the user at frontend/public/download/meilenstein-<token>.zip (no .env/memory/tests).
